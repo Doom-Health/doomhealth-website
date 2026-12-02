@@ -1,4 +1,4 @@
-import { COMPANY, CONTACT_EMAIL, SITE_URL } from "../content"
+import { COMPANY, companyLinks, CONTACT_EMAIL, SITE_URL } from "../content"
 
 const year = new Date().getFullYear()
 
@@ -7,9 +7,16 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <a className="logo" href="#top">
+          <a className="logo" href="/">
             {COMPANY}
           </a>
+          <nav className="footer-links" aria-label="Company">
+            {companyLinks.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
           <p>
             <a href={SITE_URL}>doomhealth.com</a>
             <span> · Mountain View · San Francisco</span>

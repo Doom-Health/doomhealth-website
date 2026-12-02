@@ -32,7 +32,7 @@ export function Nav() {
   return (
     <header className={scrolled || open ? "site-header scrolled" : "site-header"}>
       <div className="wrap nav-bar">
-        <a className="logo" href="#top" onClick={close}>
+        <a className="logo" href="/" onClick={close}>
           <Trace />
           doomhealth
         </a>
@@ -46,11 +46,11 @@ export function Nav() {
               {item.label}
             </a>
           ))}
-          <a className="btn btn-small" href="#pilot" onClick={close}>
+          <a className="btn btn-small" href="/#pilot" onClick={close}>
             Request a pilot
           </a>
         </nav>
-        <a className="nav-pilot" href="#pilot" onClick={close}>
+        <a className="nav-pilot" href="/#pilot" onClick={close}>
           Pilot
         </a>
         <button

@@ -2,11 +2,22 @@ export const COMPANY = "doomhealth"
 export const SITE_URL = "https://www.doomhealth.com"
 export const CONTACT_EMAIL = "hello@doomhealth.com"
 
+export const AMBIENT_PRICE = 120
+
 export const nav = [
-  { href: "#platform", label: "Platform" },
-  { href: "#note", label: "Ambient" },
-  { href: "#patients", label: "Patients" },
-  { href: "#ehrs", label: "EHRs" },
+  { href: "/#platform", label: "Platform" },
+  { href: "/#note", label: "Ambient" },
+  { href: "/#patients", label: "Patients" },
+  { href: "/#ehrs", label: "EHRs" },
+  { href: "/pricing", label: "Pricing" },
+]
+
+export const companyLinks = [
+  { href: "/pricing", label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/compliance", label: "Compliance" },
+  { href: "/terms", label: "Terms" },
 ]
 
 export const signals = [

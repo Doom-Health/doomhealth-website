@@ -7,10 +7,18 @@ import { Note } from "./components/Note"
 import { Patient } from "./components/Patient"
 import { Pilot } from "./components/Pilot"
 import { Platform } from "./components/Platform"
+import { DocPage } from "./pages"
+import { isDocPath } from "./routes"
 import { useReveal } from "./useReveal"
+
+function currentPath() {
+  const path = window.location.pathname.replace(/\/$/, "")
+  return path === "" ? "/" : path
+}
 
 export default function App() {
   useReveal()
+  const path = currentPath()
 
   return (
     <>
@@ -18,15 +26,19 @@ export default function App() {
         Skip to content
       </a>
       <Nav />
-      <main id="top">
-        <Hero />
-        <Gap />
-        <Platform />
-        <Note />
-        <Patient />
-        <Ehrs />
-        <Pilot />
-      </main>
+      {isDocPath(path) ? (
+        <DocPage path={path} />
+      ) : (
+        <main id="top">
+          <Hero />
+          <Gap />
+          <Platform />
+          <Note />
+          <Patient />
+          <Ehrs />
+          <Pilot />
+        </main>
+      )}
       <Footer />
     </>
   )
