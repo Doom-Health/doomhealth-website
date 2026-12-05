@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { AMBIENT_PRICE, COMPANY, CONTACT_EMAIL } from "./content"
+import { AMBIENT_PRICE, AMBIENT_YEAR, COMPANY, CONTACT_EMAIL } from "./content"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
@@ -31,33 +31,59 @@ function Pricing() {
   return (
     <div className="wrap doc-wrap">
       <p className="kicker">Pricing</p>
-      <h1>Ambient, ${AMBIENT_PRICE} a month.</h1>
+      <h1>Ambient, ${AMBIENT_PRICE} a month or ${AMBIENT_YEAR} a year.</h1>
       <p className="lead">
         One price for the note a clinician signs. The year of the patient is already in it.
       </p>
 
-      <article className="price-card">
-        <p className="kicker">Ambient scribe and copilot</p>
-        <p className="price">
-          <span>${AMBIENT_PRICE}</span>
-          <small>per clinician / month</small>
-        </p>
-        <p>
-          USD. Billed monthly for each clinician who uses the ambient note. No per-note fee.
-        </p>
-        <ul>
-          <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
-          <li>The patient’s year: wearables, home devices, mood, diet, activity, vaccines</li>
-          <li>Linked evidence on every line that uses the record</li>
-          <li>Unlimited custom templates</li>
-          <li>The clinician verifies and approves each section, then signs</li>
-          <li>A copilot that answers in plain language and cites its sources</li>
-          <li>Writeback into the EHR</li>
-        </ul>
-        <a className="btn" href="/#pilot">
-          Request a pilot
-        </a>
-      </article>
+      <div className="price-grid">
+        <article className="price-card">
+          <p className="kicker">Monthly</p>
+          <p className="price">
+            <span>${AMBIENT_PRICE}</span>
+            <small>per clinician / month</small>
+          </p>
+          <p>
+            USD. Billed monthly for each clinician who uses the ambient note. No per-note fee.
+          </p>
+          <ul>
+            <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
+            <li>The patient’s year: wearables, home devices, mood, diet, activity, vaccines</li>
+            <li>Linked evidence on every line that uses the record</li>
+            <li>Unlimited custom templates</li>
+            <li>The clinician verifies and approves each section, then signs</li>
+            <li>A copilot that answers in plain language and cites its sources</li>
+            <li>Writeback into the EHR</li>
+          </ul>
+          <a className="btn" href="/#pilot">
+            Request a pilot
+          </a>
+        </article>
+
+        <article className="price-card">
+          <p className="kicker">Yearly</p>
+          <p className="price">
+            <span>${AMBIENT_YEAR}</span>
+            <small>per clinician / year</small>
+          </p>
+          <p>
+            USD. Billed once a year for each clinician who uses the ambient note. Same
+            product as the monthly plan. No per-note fee.
+          </p>
+          <ul>
+            <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
+            <li>The patient’s year: wearables, home devices, mood, diet, activity, vaccines</li>
+            <li>Linked evidence on every line that uses the record</li>
+            <li>Unlimited custom templates</li>
+            <li>The clinician verifies and approves each section, then signs</li>
+            <li>A copilot that answers in plain language and cites its sources</li>
+            <li>Writeback into the EHR</li>
+          </ul>
+          <a className="btn" href="/#pilot">
+            Request a pilot
+          </a>
+        </article>
+      </div>
 
       <section className="doc-block">
         <h2>The rest of the platform</h2>
@@ -79,7 +105,7 @@ const faqs = [
   },
   {
     q: "How much does ambient cost?",
-    a: `Ambient documentation is $${AMBIENT_PRICE} per clinician per month, in US dollars. That covers the scribe, the copilot, linked evidence, unlimited custom templates, and EHR writeback. There is no per-note charge.`,
+    a: `Ambient documentation is $${AMBIENT_PRICE} per clinician per month, or $${AMBIENT_YEAR} per clinician per year, in US dollars. That covers the scribe, the copilot, linked evidence, unlimited custom templates, and EHR writeback. There is no per-note charge.`,
   },
   {
     q: "Who signs the note?",
@@ -129,8 +155,8 @@ function Faq() {
       <p className="kicker">FAQ</p>
       <h1>Questions, answered plainly.</h1>
       <p className="lead">
-        Ambient documentation is ${AMBIENT_PRICE} per clinician per month. The rest of these are
-        the questions practices ask first.
+        Ambient documentation is ${AMBIENT_PRICE} per clinician per month, or ${AMBIENT_YEAR}
+        per clinician per year. The rest of these are the questions practices ask first.
       </p>
       <div className="faq-list">
         {faqs.map((item) => (
@@ -265,11 +291,13 @@ function Terms() {
       <section className="doc-block">
         <h2>Price</h2>
         <p>
-          Ambient documentation is ${AMBIENT_PRICE} per clinician per month, in US dollars,
-          unless a written order says otherwise. Voice agents, revenue cycle, and the patient
-          app are priced with the practice. Taxes, if any, are extra. A pilot is described
-          when you request one. Either side can end a month-to-month subscription at the end
-          of the current month by writing to {CONTACT_EMAIL}.
+          Ambient documentation is ${AMBIENT_PRICE} per clinician per month, or ${AMBIENT_YEAR}
+          per clinician per year, in US dollars, unless a written order says otherwise. Voice
+          agents, revenue cycle, and the patient app are priced with the practice. Taxes, if
+          any, are extra. A pilot is described when you request one. Either side can end a
+          month-to-month subscription at the end of the current month by writing to{" "}
+          {CONTACT_EMAIL}. A yearly subscription ends at the close of the paid year unless it
+          is renewed.
         </p>
       </section>
 

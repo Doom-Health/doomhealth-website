@@ -1295,6 +1295,19 @@ p {
   background: var(--bg-raised);
 }
 
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 52rem;
+  margin-top: 8px;
+}
+
+.price-grid .price-card {
+  max-width: none;
+  margin-top: 0;
+}
+
 .compliance-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1368,7 +1381,8 @@ p {
   .ehr-stat,
   .moves,
   .footer-grid,
-  .compliance-grid {
+  .compliance-grid,
+  .price-grid {
     grid-template-columns: 1fr;
   }
 
