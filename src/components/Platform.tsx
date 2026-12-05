@@ -1,4 +1,4 @@
-import { chapters, flow } from "../content"
+import { AMBIENT_URL, chapters, flow } from "../content"
 
 export function Platform() {
   return (
@@ -35,6 +35,13 @@ export function Platform() {
                     <li key={point}>{point}</li>
                   ))}
                 </ul>
+                {chapter.id === "ambient" && (
+                  <p className="hero-actions">
+                    <a className="btn btn-small" href={AMBIENT_URL}>
+                      Open the ambient solution
+                    </a>
+                  </p>
+                )}
               </div>
             </article>
           ))}

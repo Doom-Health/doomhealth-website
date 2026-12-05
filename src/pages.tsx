@@ -1,5 +1,11 @@
 import { useEffect } from "react"
-import { AMBIENT_PRICE, AMBIENT_YEAR, COMPANY, CONTACT_EMAIL } from "./content"
+import {
+  AMBIENT_PRICE,
+  AMBIENT_URL,
+  AMBIENT_YEAR,
+  COMPANY,
+  CONTACT_EMAIL,
+} from "./content"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
@@ -55,9 +61,14 @@ function Pricing() {
             <li>A copilot that answers in plain language and cites its sources</li>
             <li>Writeback into the EHR</li>
           </ul>
-          <a className="btn" href="/#pilot">
-            Request a pilot
-          </a>
+          <div className="hero-actions">
+            <a className="btn" href={AMBIENT_URL}>
+              Open the ambient solution
+            </a>
+            <a className="btn btn-ghost" href="/#pilot">
+              Request a pilot
+            </a>
+          </div>
         </article>
 
         <article className="price-card">
@@ -79,9 +90,14 @@ function Pricing() {
             <li>A copilot that answers in plain language and cites its sources</li>
             <li>Writeback into the EHR</li>
           </ul>
-          <a className="btn" href="/#pilot">
-            Request a pilot
-          </a>
+          <div className="hero-actions">
+            <a className="btn" href={AMBIENT_URL}>
+              Open the ambient solution
+            </a>
+            <a className="btn btn-ghost" href="/#pilot">
+              Request a pilot
+            </a>
+          </div>
         </article>
       </div>
 

@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { AMBIENT_URL } from "../content"
 
 const sections = ["history", "htn", "dm", "mood", "prevention"] as const
 
@@ -23,6 +24,11 @@ export function Note() {
             the note, beside the sentence it supports, with linked evidence.
             The clinician verifies and approves each section, then signs.
             doomhealth writes the result back to the EHR.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href={AMBIENT_URL}>
+              Open the ambient solution
+            </a>
           </p>
           <ul className="ambient-points">
             <li>
