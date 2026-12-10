@@ -3365,6 +3365,98 @@ h2 em {
   }
 }
 
+/* ---------- Open Design tokens (warm-editorial system) ---------- */
+
+:root {
+  --bg: #fbf6ee;
+  --bg-raised: #fffdf8;
+  --ink: #201914;
+  --ink-soft: #554c40;
+  --muted: #7a7264;
+  --faint: #a39a89;
+  --line: rgba(32, 25, 20, 0.14);
+  --line-strong: rgba(32, 25, 20, 0.28);
+  --accent: #9b5b32;
+  --accent-ink: #ffffff;
+  --wrap: min(1180px, calc(100% - 72px));
+  --mono: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+body::before {
+  background:
+    radial-gradient(900px 480px at 100% -10%, rgba(155, 91, 50, 0.13), transparent 60%),
+    radial-gradient(700px 420px at -10% 20%, rgba(217, 180, 120, 0.1), transparent 55%);
+  opacity: 0.8;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+h1 em,
+h2 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #85502b;
+}
+
+.site-header.scrolled {
+  background: rgba(251, 246, 238, 0.85);
+}
+
+.nav-links.open {
+  background: #fbf6ee;
+}
+
+.nav-drop-panel {
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 24px 50px rgba(32, 25, 20, 0.16);
+}
+
+.feature-card,
+.stat,
+.price-card,
+.vendor-card,
+.timeline-card,
+.eval-list li,
+.steps-list li {
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.compare-table thead th:nth-child(2),
+.compare-table td:nth-child(2) {
+  background: rgba(155, 91, 50, 0.1);
+}
+
+.hero--center h1 em {
+  background: linear-gradient(100deg, #9b5b32, #c98a4b);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cite {
+  background: #9b5b32;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --wrap: min(1180px, calc(100% - 32px));
+  }
+}
+
 /* ---------- Calm editorial pass (DESIGN.md system) ---------- */
 
 h1 {
