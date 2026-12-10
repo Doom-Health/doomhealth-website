@@ -3364,3 +3364,87 @@ h2 em {
     transform: none;
   }
 }
+
+/* ---------- Calm editorial pass (DESIGN.md system) ---------- */
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  line-height: 1.04;
+}
+
+.doc h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+}
+
+.hero--center h1 {
+  font-size: clamp(2.9rem, 6.5vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.12;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.platform,
+.note-section,
+.ambient-deep,
+.day-timeline,
+.ehrs,
+.pilot {
+  padding: 72px 0;
+}
+
+body::before {
+  opacity: 0.55;
+}
+
+.doc::before {
+  height: 400px;
+  opacity: 0.65;
+}
+
+.feature-card,
+.stat,
+.price-card,
+.vendor-card,
+.timeline-card,
+.eval-list li,
+.steps-list li {
+  border-color: var(--line);
+}
+
+.feature-card:hover,
+.stat:hover,
+.price-card:hover,
+.vendor-card:hover,
+.eval-list li:hover,
+.timeline-card:hover {
+  border-color: rgba(217, 119, 87, 0.45);
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.1);
+}
+
+.cta-band {
+  background:
+    linear-gradient(120deg, rgba(217, 119, 87, 0.1), rgba(217, 119, 87, 0.02) 55%, transparent),
+    var(--bg-raised);
+}
+
+.doc-block p,
+.doc-block-wide p,
+.doc-block li,
+.doc-block-wide li {
+  max-width: 65ch;
+}
+
+.page-hero {
+  padding-top: 40px;
+}
+
+.site-footer {
+  padding-top: 56px;
+}
