@@ -365,11 +365,13 @@ function ComparePage() {
 function Pricing() {
   return (
     <div className="wrap doc-wrap">
-      <p className="kicker">Pricing</p>
-      <h1>Ambient, ${AMBIENT_PRICE} a month or ${AMBIENT_YEAR} a year.</h1>
-      <p className="lead">
-        One price for the note a clinician signs. The year of the patient is already in it.
-      </p>
+      <div className="page-hero">
+        <p className="kicker">Pricing</p>
+        <h1>Ambient, ${AMBIENT_PRICE} a month or ${AMBIENT_YEAR} a year.</h1>
+        <p className="lead">
+          One price for the note a clinician signs. The year of the patient is already in it.
+        </p>
+      </div>
 
       <div className="price-grid">
         <article className="price-card">
@@ -521,12 +523,14 @@ const faqs = [
 function Faq() {
   return (
     <div className="wrap doc-wrap">
-      <p className="kicker">FAQ</p>
-      <h1>Questions, answered plainly.</h1>
-      <p className="lead">
-        Ambient documentation is ${AMBIENT_PRICE} per clinician per month, or ${AMBIENT_YEAR}
-        per clinician per year. The rest of these are the questions practices ask first.
-      </p>
+      <div className="page-hero">
+        <p className="kicker">FAQ</p>
+        <h1>Questions, answered plainly.</h1>
+        <p className="lead">
+          Ambient documentation is ${AMBIENT_PRICE} per clinician per month, or ${AMBIENT_YEAR}
+          per clinician per year. The rest of these are the questions practices ask first.
+        </p>
+      </div>
       <div className="faq-list">
         {faqs.map((item) => (
           <details key={item.q}>
@@ -542,13 +546,15 @@ function Faq() {
 function Privacy() {
   return (
     <div className="wrap doc-wrap">
-      <p className="kicker">Privacy</p>
-      <h1>Privacy policy</h1>
-      <p className="doc-meta">Effective December 1, 2026</p>
-      <p className="lead">
-        doomhealth builds software for practices and the patients they care for. This policy
-        says what we collect, why, and how to reach us.
-      </p>
+      <div className="page-hero">
+        <p className="kicker">Privacy</p>
+        <h1>Privacy policy</h1>
+        <p className="doc-meta">Effective December 1, 2026</p>
+        <p className="lead">
+          doomhealth builds software for practices and the patients they care for. This policy
+          says what we collect, why, and how to reach us.
+        </p>
+      </div>
 
       <section className="doc-block">
         <h2>Who we are</h2>
@@ -629,13 +635,15 @@ function Privacy() {
 function Terms() {
   return (
     <div className="wrap doc-wrap">
-      <p className="kicker">Terms</p>
-      <h1>Terms of use</h1>
-      <p className="doc-meta">Effective December 1, 2026</p>
-      <p className="lead">
-        These terms cover use of the doomhealth website and products. The clinician still
-        reviews and signs the note.
-      </p>
+      <div className="page-hero">
+        <p className="kicker">Terms</p>
+        <h1>Terms of use</h1>
+        <p className="doc-meta">Effective December 1, 2026</p>
+        <p className="lead">
+          These terms cover use of the doomhealth website and products. The clinician still
+          reviews and signs the note.
+        </p>
+      </div>
 
       <section className="doc-block">
         <h2>The service</h2>
@@ -716,11 +724,13 @@ function Terms() {
 function Compliance() {
   return (
     <div className="wrap doc-wrap">
-      <p className="kicker">Compliance</p>
-      <h1>HIPAA and SOC 2.</h1>
-      <p className="lead">
-        Protected health information is handled under HIPAA. The security program follows SOC 2.
-      </p>
+      <div className="page-hero">
+        <p className="kicker">Compliance</p>
+        <h1>HIPAA and SOC 2.</h1>
+        <p className="lead">
+          Protected health information is handled under HIPAA. The security program follows SOC 2.
+        </p>
+      </div>
 
       <div className="compliance-grid">
         <article className="price-card">
