@@ -5,10 +5,17 @@ import {
   AMBIENT_YEAR,
   COMPANY,
   CONTACT_EMAIL,
+  ambientFeatures,
+  compareRows,
+  compareVendors,
+  corpusSources,
+  type CompareLevel,
 } from "./content"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
+  "/ambient": "Ambient solution",
+  "/compare": "Compare scribes",
   "/pricing": "Pricing",
   "/faq": "FAQ",
   "/privacy": "Privacy policy",
@@ -24,12 +31,315 @@ export function DocPage({ path }: { path: DocPath }) {
 
   return (
     <main id="top" className="doc">
+      {path === "/ambient" && <AmbientPage />}
+      {path === "/compare" && <ComparePage />}
       {path === "/pricing" && <Pricing />}
       {path === "/faq" && <Faq />}
       {path === "/privacy" && <Privacy />}
       {path === "/terms" && <Terms />}
       {path === "/compliance" && <Compliance />}
     </main>
+  )
+}
+
+const LEVEL_LABEL: Record<CompareLevel, string> = {
+  core: "● Core capability",
+  adjacent: "◐ Partial or adjacent",
+  none: "○ Not emphasized publicly",
+}
+
+function levelMark(level: CompareLevel) {
+  return (
+    <span className={`lvl lvl-${level}`} aria-label={LEVEL_LABEL[level]} title={LEVEL_LABEL[level]}>
+      {level === "core" ? "●" : level === "adjacent" ? "◐" : "○"}
+    </span>
+  )
+}
+
+function AmbientPage() {
+  return (
+    <div className="wrap doc-wrap">
+      <p className="kicker">Ambient solution</p>
+      <h1>Ambient, with the evidence attached.</h1>
+      <p className="lead">
+        Most scribes turn a visit into a note. Ambient also puts the record behind every
+        line of that note — and a clinical evidence engine behind the clinician. The draft
+        is linked, the copilot is cited, and prescribing questions are answered from
+        guidelines, literature, and drug labels, with verification before anything is shown.
+      </p>
+      <p className="hero-actions">
+        <a className="btn" href={AMBIENT_URL}>
+          Open the ambient solution
+        </a>
+        <a className="btn btn-ghost" href="/compare">
+          Compare with other scribes
+        </a>
+      </p>
+
+      <div className="stat-grid" aria-label="Clinical evidence corpus at a glance">
+        <div className="stat">
+          <strong>78,011</strong>
+          <span>curated documents in the evidence corpus</span>
+        </div>
+        <div className="stat">
+          <strong>2.35M</strong>
+          <span>searchable passages across five public collections</span>
+        </div>
+        <div className="stat">
+          <strong>70+</strong>
+          <span>EHRs Ambient reads from and writes back to</span>
+        </div>
+        <div className="stat">
+          <strong>Every line</strong>
+          <span>linked to its chart entry, recording moment, or source passage</span>
+        </div>
+      </div>
+
+      <section className="doc-block">
+        <h2>Before, during, after</h2>
+        <p>
+          <strong>Before the visit,</strong> Ambient pulls the chart — medications,
+          conditions, labs, prior notes — and the year the patient lived: wearables, home
+          blood pressure and glucose, mood, diet, activity, and vaccines.
+        </p>
+        <p>
+          <strong>During the visit,</strong> it listens and drafts into the practice’s own
+          template, section by section. The scribe assistant can be asked about the
+          encounter while it is happening.
+        </p>
+        <p>
+          <strong>Afterward,</strong> the clinician verifies and approves each section and
+          signs. Ambient writes the signed note back to the EHR of record, and the same
+          encounter feeds coding context and revenue follow-through.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>A copilot that knows what kind of question it is</h2>
+        <p>
+          Clinicians rarely ask one kind of question. “Is the note accurate?”, “What was
+          the temperature?”, “What is he allergic to?”, “What does this drug do?”, “What
+          are the treatment options?”, “What do the guidelines say?”, and “What does the
+          label say about the boxed warning?” each need different sources and different
+          rules. Ambient classifies the intent first, then answers only from those
+          sources — and when none apply, it says so instead of inventing an answer.
+        </p>
+        <p>
+          The assistant inside a visit is visit-aware. The general assistant on the home
+          page is deliberately not: it has no encounter context and cannot reach into a
+          chart. Patient-data tools exist only inside a visit-anchored chat.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>The corpus behind the answers</h2>
+        <p>
+          The clinical evidence engine retrieves from a curated corpus of public medical
+          sources, not from the open web and not from the model’s memory alone.
+        </p>
+      </section>
+      <div className="feature-grid">
+        {corpusSources.map((source) => (
+          <article className="feature-card" key={source.name}>
+            <h3>{source.name}</h3>
+            <p>{source.covers}</p>
+          </article>
+        ))}
+      </div>
+
+      <section className="doc-block">
+        <h2>Drug labels you can pin and question</h2>
+        <p>
+          Search for a product and pin its label — at an exact version — into the chat.
+          Ask what it is indicated for, what the boxed warning says, what it is
+          contraindicated with, or how it is administered. Follow-up questions keep the
+          pinned version, so “can I prescribe it for headache?” is answered from the
+          labeled indications and route, even when the attachment is not re-sent.
+          Switching products switches the pinned label; each conversation keeps its own.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>Linked evidence, not linked vibes</h2>
+        <p>
+          Every line that uses the chart or the year links to where it came from. Every
+          copilot claim cites the passage it rests on, with publisher, section, and
+          version. Note-fidelity checks compare the draft against the recording: statements
+          the transcript contradicts, and transcript facts the note omits, are reported
+          under their own headings — silence is never treated as a contradiction.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>Decision support that has to pass verification</h2>
+        <p>
+          For treatment and prescribing questions, Ambient drafts guidance from retrieved
+          sources and then verifies it independently before showing anything. Options are
+          tied to the documented findings, with their prerequisites stated — for example,
+          how long symptoms have been present. Checks the clinician still needs to run are
+          listed as checks, not buried. If verification fails, the answer degrades to the
+          verified label facts or an honest “couldn’t verify” — never to an unverified
+          recommendation.
+        </p>
+        <p>
+          Ambient does not diagnose or prescribe. It puts the evidence in front of the
+          clinician, who decides and signs. See <a href="/compliance">compliance</a> for
+          how protected health information is handled.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>What Ambient is, in depth</h2>
+      </section>
+      <div className="feature-grid">
+        {ambientFeatures.map((feature) => (
+          <article className="feature-card" key={feature.title}>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <section className="doc-block">
+        <h2>Ambient, priced plainly</h2>
+        <p>
+          ${AMBIENT_PRICE} per clinician per month, or ${AMBIENT_YEAR} per clinician per
+          year. The scribe, the evidence copilot, linked evidence, unlimited templates,
+          and writeback are one price — no per-note fee. Details on the{" "}
+          <a href="/pricing">pricing page</a>, and the full capability comparison{" "}
+          <a href="/compare">in one table</a>.
+        </p>
+        <p className="hero-actions">
+          <a className="btn" href="/#pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        </p>
+      </section>
+    </div>
+  )
+}
+
+function ComparePage() {
+  return (
+    <div className="wrap doc-wrap">
+      <p className="kicker">Compare scribes</p>
+      <h1>Every scribe writes a note. Not every scribe shows its evidence.</h1>
+      <p className="lead">
+        Abridge, Suki, Heidi, Commure, and doomhealth Ambient all solve the same first
+        problem: turning a visit into a signed note. They differ in what surrounds that
+        note — how much of the chart and the literature the clinician can see, question,
+        and verify. This page compares the capabilities that matter for clinical
+        decisions, fairly and in the open.
+      </p>
+
+      <section className="doc-block">
+        <h2>The vendors, in one line each</h2>
+        <ul>
+          {compareVendors.map((vendor) => (
+            <li key={vendor.name}>
+              <strong>{vendor.name}.</strong> {vendor.note}
+            </li>
+          ))}
+          <li>
+            <strong>doomhealth Ambient.</strong> The ambient scribe plus a clinical
+            evidence engine: copilot, curated corpus, drug labels, and linked evidence.
+          </li>
+        </ul>
+      </section>
+
+      <section className="doc-block">
+        <h2>Capabilities, side by side</h2>
+        <p>
+          <span aria-hidden="true">●</span> Core capability ·{" "}
+          <span aria-hidden="true">◐</span> Partial, adjacent, or varies by deployment ·{" "}
+          <span aria-hidden="true">○</span> Not emphasized as a product capability in
+          public materials.
+        </p>
+      </section>
+      <div className="compare-wrap">
+        <table className="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Ambient</th>
+              <th scope="col">Abridge</th>
+              <th scope="col">Suki</th>
+              <th scope="col">Heidi</th>
+              <th scope="col">Commure</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compareRows.map((row) => (
+              <tr key={row.capability}>
+                <th scope="row">{row.capability}</th>
+                <td>{levelMark(row.ambient)}</td>
+                <td>{levelMark(row.abridge)}</td>
+                <td>{levelMark(row.suki)}</td>
+                <td>{levelMark(row.heidi)}</td>
+                <td>{levelMark(row.commure)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="compare-note">
+        Based on publicly described capabilities as of December 2026. Every vendor ships
+        quickly and scopes differ by contract and EHR — verify any row that matters in a
+        pilot on your own templates and record system.
+      </p>
+
+      <section className="doc-block">
+        <h2>Where Ambient is built differently</h2>
+        <p>
+          <strong>Clinical evidence for the assistant.</strong> Most scribes stop at the
+          note. Ambient’s copilot answers from a curated corpus of guidelines, literature,
+          and public-health guidance (78,011 documents, ~2.35 million passages), classified
+          by intent — visit record, patient condition, medication, treatment, published
+          evidence, or label fact — and declines honestly when no source applies.
+        </p>
+        <p>
+          <strong>Drug labels as a first-class source.</strong> Labels are searchable by
+          section — indications, boxed warnings, contraindications, dosing, route — and
+          pinable to a conversation at an exact version, so follow-ups stay on the label
+          the clinician chose.
+        </p>
+        <p>
+          <strong>Linked evidence on the note itself.</strong> Lines that use the chart or
+          the patient’s year carry their source into the draft, and fidelity checks report
+          what the transcript contradicts or the note omits. The clinician verifies
+          against evidence, not against a summary’s confidence.
+        </p>
+        <p>
+          <strong>Decision making with a verification step.</strong> Treatment options are
+          drafted from retrieved sources, independently verified, and shown with their
+          prerequisites and open checks. Ambient never turns a label fact into a
+          prescribing plan, and never shows unverified guidance.
+        </p>
+      </section>
+
+      <section className="doc-block">
+        <h2>How to evaluate any scribe</h2>
+        <ul>
+          <li>Pick five real visits. Is every line that uses the record linked to its entry, lab, or device reading?</li>
+          <li>Ask the copilot where a fact came from. Does it cite a passage you can open, or retell a summary?</li>
+          <li>Ask a prescribing question. Are options tied to documented findings and stated prerequisites?</li>
+          <li>Pin a drug label and ask follow-ups in a later message. Does the conversation remember which label — and which version?</li>
+          <li>Ask about the note itself. Can it show what the transcript contradicts and what the note omits?</li>
+          <li>Sign in your EHR, not a demo. Does writeback land in your templates, on your record system?</li>
+        </ul>
+        <p className="hero-actions">
+          <a className="btn" href="/ambient">
+            See Ambient in depth
+          </a>
+          <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
+            Request a pilot
+          </a>
+        </p>
+      </section>
+    </div>
   )
 }
 
@@ -146,6 +456,22 @@ const faqs = [
   {
     q: "Does this bill remote patient monitoring for us?",
     a: "Device data and review time can be documented in the note. Whether a practice can bill remote patient monitoring depends on the payer, the device, and the practice’s own billing. doomhealth does not guarantee reimbursement.",
+  },
+  {
+    q: "How is Ambient different from other AI scribes?",
+    a: "Most scribes, including Abridge, Suki, Heidi, and Commure, focus on turning the visit into a note and writing it back. Ambient adds a clinical evidence engine around the note: a copilot that answers from a curated corpus of guidelines, literature, and drug labels; linked evidence on every line; and prescribing guidance that is drafted from sources and verified before it is shown. The side-by-side comparison is on the compare page.",
+  },
+  {
+    q: "What is the clinical evidence corpus?",
+    a: "78,011 documents and about 2.35 million passages from five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are classified by intent first, then matched to the right sources.",
+  },
+  {
+    q: "Can I ask the copilot about a drug label?",
+    a: "Yes. Search for a product, pin its exact label version into the chat, and ask about indications, boxed warnings, contraindications, dosing, or route. Follow-up questions keep the pinned label. “Can I use this for X?” is answered from the labeled indications, not from unrelated label facts.",
+  },
+  {
+    q: "Does the copilot make clinical decisions?",
+    a: "No. The copilot retrieves and cites evidence, drafts options tied to documented findings, and lists what still needs verification. The clinician decides and signs. If verification fails, Ambient shows the verified label facts or says it could not verify — it does not show unverified guidance.",
   },
   {
     q: "How do we start?",

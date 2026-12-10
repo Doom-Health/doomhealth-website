@@ -1,3 +1,4 @@
+import { Ambient } from "./components/Ambient"
 import { Ehrs } from "./components/Ehrs"
 import { Footer } from "./components/Footer"
 import { Gap } from "./components/Gap"
@@ -34,6 +35,7 @@ export default function App() {
           <Gap />
           <Platform />
           <Note />
+          <Ambient />
           <Patient />
           <Ehrs />
           <Pilot />

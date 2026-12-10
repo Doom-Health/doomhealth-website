@@ -15,6 +15,8 @@ export const nav = [
 ]
 
 export const companyLinks = [
+  { href: "/ambient", label: "Ambient solution" },
+  { href: "/compare", label: "Compare scribes" },
   { href: "/pricing", label: "Pricing" },
   { href: "/faq", label: "FAQ" },
   { href: "/privacy", label: "Privacy" },
@@ -128,4 +130,173 @@ export const interests = [
   "Ambient documentation",
   "Revenue cycle",
   "Patient app",
+]
+
+export const ambientFeatures = [
+  {
+    title: "Clinical evidence copilot",
+    body: "Ask about this visit, this patient, a drug, or the guidelines. The copilot first classifies what kind of question it is — note accuracy, visit record, patient condition, medication, treatment, published evidence, or a label fact — then answers only from the sources for that kind of question, and says so plainly when none apply.",
+  },
+  {
+    title: "A curated medical corpus",
+    body: "78,011 documents and about 2.35 million passages from five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Retrieval is topic-aware, so a treatment question searches for options for the documented presentation, not just keywords.",
+  },
+  {
+    title: "Drug labels, pinned to the chat",
+    body: "Find a product label, pin its exact version into the conversation, and ask about indications, boxed warnings, contraindications, dosing, or route. Follow-ups keep the pinned version, and “can I use this for X?” is answered from the labeled indications — not with unrelated label facts.",
+  },
+  {
+    title: "Linked evidence on every line",
+    body: "Every line of the draft and every copilot claim carries its source: the chart entry, the transcript moment, the device reading, or the corpus passage — with publisher, section, and version. The clinician can check before signing instead of trusting a summary.",
+  },
+  {
+    title: "Decision support that verifies itself",
+    body: "Prescribing guidance is drafted from retrieved sources, then independently verified before it is shown. Options are tied to documented findings with their prerequisites (such as symptom timing), and unverified claims are withheld. The clinician still verifies, decides, and signs.",
+  },
+  {
+    title: "Visit-aware, with boundaries",
+    body: "The scribe assistant knows the encounter: what was said, what the chart holds, and what the note claims. The general assistant on the home page has no visit context and cannot reach into a chart — patient-data tools only exist inside a visit-anchored chat.",
+  },
+]
+
+export const corpusSources = [
+  {
+    name: "openFDA drug labels",
+    covers: "Indications, boxed warnings, contraindications, dosing, warnings, and route for approved products — section by section.",
+  },
+  {
+    name: "NCI PDQ summaries",
+    covers: "Evidence-based cancer information and treatment summaries from the National Cancer Institute.",
+  },
+  {
+    name: "CDC MMWR and guidance",
+    covers: "Morbidity and Mortality Weekly Reports and CDC clinical guidance, attributed to CDC at the point of use.",
+  },
+  {
+    name: "CDC infection control",
+    covers: "Infection-control and healthcare guidance for clinical settings.",
+  },
+  {
+    name: "PubMed Central literature",
+    covers: "Peer-reviewed full-text articles, including guidelines-adjacent evidence and clinical studies.",
+  },
+]
+
+export type CompareLevel = "core" | "adjacent" | "none"
+
+export const compareVendors = [
+  {
+    name: "Abridge",
+    note: "Enterprise ambient documentation with deep health-system and EHR integration.",
+  },
+  {
+    name: "Suki",
+    note: "Voice-first assistant for documentation and administrative actions.",
+  },
+  {
+    name: "Heidi",
+    note: "Fast, simple AI scribe deployment used in many countries and specialties.",
+  },
+  {
+    name: "Commure",
+    note: "Ambient documentation paired with administrative and revenue-cycle automation.",
+  },
+]
+
+export const compareRows: {
+  capability: string
+  ambient: CompareLevel
+  abridge: CompareLevel
+  suki: CompareLevel
+  heidi: CompareLevel
+  commure: CompareLevel
+}[] = [
+  {
+    capability: "Ambient capture, drafted in the practice’s own template",
+    ambient: "core",
+    abridge: "core",
+    suki: "core",
+    heidi: "core",
+    commure: "core",
+  },
+  {
+    capability: "Writeback into the EHR of record",
+    ambient: "core",
+    abridge: "core",
+    suki: "core",
+    heidi: "core",
+    commure: "core",
+  },
+  {
+    capability: "Linked evidence beside every line that uses the record",
+    ambient: "core",
+    abridge: "adjacent",
+    suki: "adjacent",
+    heidi: "adjacent",
+    commure: "adjacent",
+  },
+  {
+    capability: "Copilot that answers questions about this visit and chart, with citations",
+    ambient: "core",
+    abridge: "adjacent",
+    suki: "adjacent",
+    heidi: "adjacent",
+    commure: "adjacent",
+  },
+  {
+    capability: "Curated medical corpus: guidelines, literature, and public-health guidance",
+    ambient: "core",
+    abridge: "none",
+    suki: "none",
+    heidi: "none",
+    commure: "none",
+  },
+  {
+    capability: "Drug-label library with pinned-version questions in chat",
+    ambient: "core",
+    abridge: "none",
+    suki: "none",
+    heidi: "none",
+    commure: "none",
+  },
+  {
+    capability: "Prescribing decision support: sourced options, prerequisites, verification checks",
+    ambient: "core",
+    abridge: "none",
+    suki: "none",
+    heidi: "adjacent",
+    commure: "adjacent",
+  },
+  {
+    capability: "Patient-context answers (medications, allergies, history) gated to the visit",
+    ambient: "core",
+    abridge: "adjacent",
+    suki: "adjacent",
+    heidi: "adjacent",
+    commure: "adjacent",
+  },
+  {
+    capability: "Coding and revenue follow-through from the signed note",
+    ambient: "core",
+    abridge: "adjacent",
+    suki: "adjacent",
+    heidi: "adjacent",
+    commure: "core",
+  },
+  {
+    capability: "Voice and front-office automation on the same record",
+    ambient: "core",
+    abridge: "adjacent",
+    suki: "core",
+    heidi: "none",
+    commure: "core",
+  },
+  {
+    capability: "Patient app between visits that feeds the record",
+    ambient: "core",
+    abridge: "none",
+    suki: "none",
+    heidi: "none",
+    commure: "none",
+  },
 ]

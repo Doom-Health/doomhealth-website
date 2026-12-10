@@ -1,4 +1,12 @@
-export const docPaths = ["/pricing", "/faq", "/privacy", "/terms", "/compliance"] as const
+export const docPaths = [
+  "/ambient",
+  "/compare",
+  "/pricing",
+  "/faq",
+  "/privacy",
+  "/terms",
+  "/compliance",
+] as const
 
 export type DocPath = (typeof docPaths)[number]
 
