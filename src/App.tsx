@@ -50,6 +50,26 @@ export default function App() {
         el.style.transform = ""
       })
     })
+    // Mouse-follow glow on heroes (CSS vars consumed by radial gradients).
+    const heroes = document.querySelectorAll<HTMLElement>(
+      ".hero--center, .amb-hero, .page-hero",
+    )
+    heroes.forEach((el) => {
+      const onMove = (event: MouseEvent) => {
+        const rect = el.getBoundingClientRect()
+        el.style.setProperty(
+          "--gx",
+          `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`,
+        )
+        el.style.setProperty(
+          "--gy",
+          `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`,
+        )
+      }
+      el.addEventListener("mousemove", onMove)
+      cleanups.push(() => el.removeEventListener("mousemove", onMove))
+    })
+
     return () => cleanups.forEach((fn) => fn())
   }, [])
 

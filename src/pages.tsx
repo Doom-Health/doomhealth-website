@@ -14,7 +14,7 @@ import {
   type CompareLevel,
 } from "./content"
 import { Patient } from "./components/Patient"
-import { YearStrip } from "./components/YearStrip"
+import { YearRing } from "./components/YearRing"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
@@ -85,7 +85,7 @@ function MissionPage() {
       </div>
 
       <div data-reveal>
-        <YearStrip />
+        <YearRing />
       </div>
 
       <section className="doc-block-wide" data-reveal>
@@ -236,7 +236,20 @@ function PlatformPage() {
 function AmbientPage() {
   return (
     <div className="wrap doc-wrap">
-      <div className="amb-hero">
+      <div
+        className="amb-hero"
+        onMouseMove={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect()
+          event.currentTarget.style.setProperty(
+            "--px",
+            String((event.clientX - rect.left) / rect.width - 0.5),
+          )
+          event.currentTarget.style.setProperty(
+            "--py",
+            String((event.clientY - rect.top) / rect.height - 0.5),
+          )
+        }}
+      >
         <div className="amb-hero-copy">
           <p className="kicker">Ambient solution</p>
           <h1>Ambient, with the evidence attached.</h1>
@@ -254,7 +267,20 @@ function AmbientPage() {
           </p>
         </div>
 
-        <div className="evidence-panel" aria-label="Example of a cited copilot answer">
+        <div className="stack3d" aria-label="Example of a cited copilot answer">
+          <div className="stack-card stack-card--back" aria-hidden="true">
+            <p className="stack-label">Guideline</p>
+            <span className="stack-line" style={{ width: "82%" }} />
+            <span className="stack-line" style={{ width: "64%" }} />
+            <span className="stack-line" style={{ width: "74%" }} />
+          </div>
+          <div className="stack-card stack-card--mid" aria-hidden="true">
+            <p className="stack-label">Label · pinned</p>
+            <span className="stack-line" style={{ width: "58%" }} />
+            <span className="stack-line" style={{ width: "88%" }} />
+            <span className="stack-line" style={{ width: "46%" }} />
+          </div>
+          <div className="evidence-panel stack-front">
           <p className="evidence-panel-head">
             <span className="live-dot" aria-hidden="true" />
             Copilot · Oseltamivir phosphate, label attached
@@ -279,6 +305,7 @@ function AmbientPage() {
               </span>
             ))}
           </p>
+          </div>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { brief } from "../content"
 import { Spark } from "./Spark"
-import { YearStrip } from "./YearStrip"
+import { YearRing } from "./YearRing"
 
 const personas = [
   {
@@ -84,7 +84,7 @@ export function Hero() {
         </div>
 
         <div data-reveal data-d="3">
-          <YearStrip />
+          <YearRing />
         </div>
 
         <aside className="brief-strip" data-reveal aria-label="Example brief a clinician sees before the visit">

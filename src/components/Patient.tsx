@@ -90,6 +90,9 @@ export function Patient() {
               </ul>
             </div>
           </div>
+          <span className="orbit-chip orbit-chip--a" aria-hidden="true">Mood · today</span>
+          <span className="orbit-chip orbit-chip--b" aria-hidden="true">Refill requested</span>
+          <span className="orbit-chip orbit-chip--c" aria-hidden="true">Visit booked</span>
           <p className="phone-caption">Example patient app. Your entries stay on your record.</p>
         </div>
 
