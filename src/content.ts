@@ -162,39 +162,29 @@ export const ambientFeatures = [
 
 export const corpusSources = [
   {
-    name: "openFDA drug labels",
+    name: "DailyMed drug labels",
     link: "https://dailymed.nlm.nih.gov/dailymed/",
-    covers: "Indications, boxed warnings, contraindications, dosing, warnings, and route for approved products — section by section.",
-    guidance:
-      "Retrieved for named-drug questions; cited with publisher, section, and version. Pinned in chat for follow-ups.",
+    logo: "/sources/dailymed.png",
   },
   {
     name: "NCI PDQ summaries",
     link: "https://www.cancer.gov/publications/pdq",
-    covers: "Evidence-based cancer information and treatment summaries from the National Cancer Institute.",
-    guidance:
-      "Retrieved by condition for published-evidence and treatment questions.",
+    logo: "/sources/nci.svg",
   },
   {
     name: "CDC MMWR and guidance",
     link: "https://www.cdc.gov/mmwr/",
-    covers: "Morbidity and Mortality Weekly Reports and CDC clinical guidance, attributed to CDC at the point of use.",
-    guidance:
-      "Backs guideline recommendations, with CDC attribution in the answer.",
+    logo: "/sources/cdc.svg",
   },
   {
     name: "CDC infection control",
     link: "https://www.cdc.gov/infection-control/",
-    covers: "Infection-control and healthcare guidance for clinical settings.",
-    guidance:
-      "Used for exposure and prevention questions — filtered out of treatment questions.",
+    logo: "/sources/cdc.svg",
   },
   {
-    name: "PubMed Central literature",
+    name: "PubMed Central",
     link: "https://pmc.ncbi.nlm.nih.gov/",
-    covers: "Peer-reviewed full-text articles, including guidelines-adjacent evidence and clinical studies.",
-    guidance:
-      "Supports or bounds an option; never sufficient alone to prescribe.",
+    logo: "/sources/pmc.svg",
   },
 ]
 

@@ -30,13 +30,20 @@ export function EvidenceStrip() {
           </p>
         </header>
 
-        <p className="intent-row" data-reveal aria-label="Clinical evidence sources">
+        <div className="source-logos source-logos--small" data-reveal aria-label="Clinical evidence sources">
           {corpusSources.map((source) => (
-            <a key={source.name} href={source.link} target="_blank" rel="noreferrer">
-              {source.name} ↗
+            <a
+              key={source.name}
+              href={source.link}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={source.name}
+              title={source.name}
+            >
+              <img src={source.logo} alt={source.name} loading="lazy" />
             </a>
           ))}
-        </p>
+        </div>
 
         <div className="feature-grid">
           {proofs.map((proof, index) => (

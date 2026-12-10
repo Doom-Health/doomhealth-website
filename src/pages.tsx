@@ -244,23 +244,19 @@ function AmbientPage() {
 
       <section className="doc-block-wide" data-reveal>
         <h2>The corpus behind the answers</h2>
-        <p>
-          Five public sources. Each links out and states its role in guidance.
-        </p>
-        <div className="source-list">
+        <p>Five public sources.</p>
+        <div className="source-logos">
           {corpusSources.map((source) => (
-            <article className="source-row" key={source.name}>
-              <h3>
-                <a href={source.link} target="_blank" rel="noreferrer">
-                  {source.name} <span aria-hidden="true">↗</span>
-                </a>
-              </h3>
-              <p>{source.covers}</p>
-              <p className="source-use">
-                <span>In guidance</span>
-                {source.guidance}
-              </p>
-            </article>
+            <a
+              key={source.name}
+              href={source.link}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={source.name}
+              title={source.name}
+            >
+              <img src={source.logo} alt={source.name} loading="lazy" />
+            </a>
           ))}
         </div>
       </section>
@@ -607,7 +603,7 @@ const faqs = [
   },
   {
     q: "What is the clinical evidence corpus?",
-    a: "Five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are classified by intent first, then matched to the right sources. The source list with links is on the ambient page.",
+    a: "Five public collections: DailyMed drug labels, NCI PDQ summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are classified by intent first, then matched to the right sources. The sources are linked on the ambient page.",
   },
   {
     q: "Can I ask the copilot about a drug label?",
