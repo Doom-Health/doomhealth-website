@@ -2675,6 +2675,162 @@ p {
   }
 }
 
+/* ---------- Open Design language: light glass surfaces, pill controls ---------- */
+
+:root {
+  --bg: #faf8f3;
+  --bg-raised: #ffffff;
+  --ink: #1f2937;
+  --ink-soft: #4d5565;
+  --muted: #6b7280;
+  --faint: #9aa1ad;
+  --line: rgba(31, 41, 55, 0.14);
+  --line-strong: rgba(31, 41, 55, 0.26);
+  --accent: #d97757;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+body::before {
+  background:
+    radial-gradient(900px 480px at 100% -10%, rgba(217, 119, 87, 0.16), transparent 60%),
+    radial-gradient(700px 420px at -10% 20%, rgba(217, 180, 120, 0.12), transparent 55%);
+}
+
+.site-header.scrolled {
+  background: rgba(250, 248, 243, 0.85);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.nav-links.open {
+  background: #faf8f3;
+}
+
+.nav-drop-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 16px;
+  box-shadow: 0 24px 50px rgba(31, 41, 55, 0.16);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 em,
+h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.logo {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.kicker {
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.btn {
+  border-radius: 999px;
+}
+
+.btn:hover {
+  background: #bf623f;
+}
+
+.hero--center h1 em {
+  background: linear-gradient(100deg, #d97757, #e08a3c);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.feature-card,
+.stat,
+.price-card,
+.vendor-card,
+.timeline-card,
+.eval-list li,
+.steps-list li {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.feature-card,
+.stat,
+.price-card,
+.vendor-card,
+.timeline-card,
+.eval-list li,
+.steps-list li,
+.brief-strip,
+.compare-wrap,
+.cta-band {
+  border-radius: 16px;
+}
+
+.feature-card:hover,
+.stat:hover,
+.price-card:hover,
+.vendor-card:hover,
+.eval-list li:hover,
+.timeline-card:hover {
+  border-color: rgba(217, 119, 87, 0.55);
+  box-shadow: 0 18px 40px rgba(31, 41, 55, 0.14);
+}
+
+.platform-card {
+  position: relative;
+}
+
+.platform-card::after {
+  content: "→";
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  font-family: var(--mono);
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.platform-card:hover::after {
+  opacity: 1;
+  transform: none;
+}
+
+.tick {
+  stroke: rgba(31, 41, 55, 0.35);
+}
+
+.compare-table tbody tr:hover {
+  background: rgba(31, 41, 55, 0.04);
+}
+
+.compare-table thead th:nth-child(2),
+.compare-table td:nth-child(2) {
+  background: rgba(217, 119, 87, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-card::after {
+    display: none;
+  }
+}
+
 /* ---------- Platform teaser cards (homepage) ---------- */
 
 .teaser-grid {
