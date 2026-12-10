@@ -132,90 +132,140 @@ function PlatformPage() {
 function AmbientPage() {
   return (
     <div className="wrap doc-wrap">
-      <div className="page-hero">
-        <p className="kicker">Ambient solution</p>
-        <h1>Ambient, with the evidence attached.</h1>
-        <p className="lead">
-          A scribe that drafts the note — and a clinical evidence engine behind the
-          clinician. Linked lines, cited answers, labels you can pin, guidance that is
-          verified before it is shown.
-        </p>
-        <p className="hero-actions">
-          <a className="btn" href={AMBIENT_URL}>
-            Open the ambient solution
-          </a>
-          <a className="btn btn-ghost" href="/compare">
-            Compare with other scribes
-          </a>
-        </p>
+      <div className="amb-hero">
+        <div className="amb-hero-copy">
+          <p className="kicker">Ambient solution</p>
+          <h1>Ambient, with the evidence attached.</h1>
+          <p className="lead">
+            A scribe that drafts the note — and a clinical evidence engine behind the
+            clinician. Linked lines, cited answers, labels you can pin, guidance that is
+            verified before it is shown.
+          </p>
+          <p className="hero-actions">
+            <a className="btn" href={AMBIENT_URL}>
+              Open the ambient solution
+            </a>
+            <a className="btn btn-ghost" href="/compare">
+              Compare with other scribes
+            </a>
+          </p>
+        </div>
+
+        <div className="evidence-panel" aria-label="Example of a cited copilot answer">
+          <p className="evidence-panel-head">
+            <span className="live-dot" aria-hidden="true" />
+            Copilot · Label pinned — Oseltamivir phosphate
+          </p>
+          <p className="evidence-q">Can I prescribe it for influenza?</p>
+          <p className="evidence-a">
+            Labeled for treatment of acute, uncomplicated influenza A and B in patients
+            symptomatic for no more than 48 hours. <span className="cite">1</span>
+          </p>
+          <p className="evidence-a">
+            For alcohol wipes and headache, the same check answers in reverse: the label
+            establishes skin antisepsis, topical only — not headache treatment.{" "}
+            <span className="cite">2</span>
+          </p>
+          <p className="evidence-foot">
+            Sources:{" "}
+            {corpusSources.slice(0, 3).map((source, index) => (
+              <span key={source.name}>
+                <a href={source.link} target="_blank" rel="noreferrer">
+                  {source.name}
+                </a>
+                {index < 2 ? " · " : ""}
+              </span>
+            ))}
+          </p>
+        </div>
       </div>
 
       <section className="doc-block-wide" data-reveal>
         <h2>Before, during, after</h2>
-        <div className="feature-grid">
-          <article className="feature-card">
-            <p className="tool-where">Before</p>
+        <div className="phase-rail">
+          <div className="phase">
+            <p className="phase-when">Before</p>
             <h3>The chart, and the year</h3>
             <p>
               Medications, conditions, labs, prior notes — plus wearables, home devices,
               mood, diet, activity, and vaccines the patient recorded.
             </p>
-          </article>
-          <article className="feature-card">
-            <p className="tool-where">During</p>
+          </div>
+          <div className="phase">
+            <p className="phase-when">During</p>
             <h3>Listened, drafted in your template</h3>
             <p>
               Drafted section by section into the practice’s own template, with the scribe
               assistant available mid-visit.
             </p>
-          </article>
-          <article className="feature-card">
-            <p className="tool-where">After</p>
+          </div>
+          <div className="phase">
+            <p className="phase-when">After</p>
             <h3>Verified, signed, written back</h3>
             <p>
               The clinician approves each section and signs. Ambient writes back to the
               EHR and feeds coding context and revenue follow-through.
             </p>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section className="doc-block-wide" data-reveal>
-        <h2>A copilot that knows the question type</h2>
-        <p>
-          “Is the note accurate?”, “What was the temperature?”, “What are the treatment
-          options?”, “What does the label say?” — each is answered only from its own
-          sources, and declined plainly when none apply. The visit assistant is
-          visit-aware; the general assistant has no chart access at all.
-        </p>
-        <p className="intent-row" aria-label="Question types the copilot distinguishes">
-          <span>Note fidelity</span>
-          <span>Visit record</span>
-          <span>Patient condition</span>
-          <span>Medication</span>
-          <span>Treatment</span>
-          <span>Guidelines</span>
-          <span>Drug label</span>
-        </p>
+      <section className="intent-panel" data-reveal aria-labelledby="intent-title">
+        <div className="intent-copy">
+          <p className="kicker kicker--light">Clinical evidence copilot</p>
+          <h2 id="intent-title">It knows what kind of question it is.</h2>
+          <p>
+            “Is the note accurate?” and “What are the treatment options?” need different
+            sources and different rules. The copilot classifies the intent first, answers
+            only from those sources — and declines plainly when none apply.
+          </p>
+          <p className="intent-tags">
+            <span>Note fidelity</span>
+            <span>Visit record</span>
+            <span>Patient condition</span>
+            <span>Medication</span>
+            <span>Treatment</span>
+            <span>Guidelines</span>
+            <span>Drug label</span>
+          </p>
+          <p className="intent-note">
+            The assistant inside a visit is visit-aware. The general assistant has no
+            chart access at all — patient-data tools exist only inside a visit chat.
+          </p>
+        </div>
+        <div className="intent-example">
+          <p className="intent-q">What did the patient report?</p>
+          <p className="intent-a">
+            Fever, generalized body aches, runny nose, and a bad cough — each line linked
+            to the note or transcript moment it came from. <span className="cite cite--light">1</span>
+          </p>
+          <p className="intent-q">What are the treatment options?</p>
+          <p className="intent-a">
+            Options tied to the documented presentation, with timing prerequisites and
+            open checks listed — drafted from sources, then verified.{" "}
+            <span className="cite cite--light">2</span>
+          </p>
+        </div>
       </section>
 
       <section className="doc-block-wide" data-reveal>
         <h2>The corpus behind the answers</h2>
         <p>
           Five public collections — never the open web, never model memory alone. Each
-          source states how it is used in guidance.
+          source links out and states how it is used in guidance.
         </p>
-        <div className="feature-grid">
+        <div className="source-list">
           {corpusSources.map((source) => (
-            <article className="feature-card" key={source.name}>
+            <article className="source-row" key={source.name}>
               <h3>
                 <a href={source.link} target="_blank" rel="noreferrer">
-                  {source.name} ↗
+                  {source.name} <span aria-hidden="true">↗</span>
                 </a>
               </h3>
               <p>{source.covers}</p>
-              <p>
-                <strong>In guidance:</strong> {source.guidance}
+              <p className="source-use">
+                <span>In guidance</span>
+                {source.guidance}
               </p>
             </article>
           ))}
@@ -224,7 +274,7 @@ function AmbientPage() {
 
       <section className="doc-block-wide" data-reveal>
         <h2>How a source becomes guidance</h2>
-        <ol className="steps-list">
+        <ol className="pipeline-rail">
           <li>
             <strong>Classify</strong>
             <span>Intent first — each question type has its own sources and rules.</span>
@@ -250,11 +300,14 @@ function AmbientPage() {
 
       <section className="doc-block-wide" data-reveal>
         <h2>The engine, piece by piece</h2>
-        <div className="feature-grid">
+        <div className="engine-list">
           {ambientFeatures.map((feature, index) => (
-            <article className="feature-card" key={feature.title} data-reveal data-d={(index % 3) + 1}>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
+            <article className="engine-row" key={feature.title}>
+              <p className="engine-index">{String(index + 1).padStart(2, "0")}</p>
+              <div>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -266,9 +319,9 @@ function AmbientPage() {
           How a practice makes Ambient write the way it already writes — without repeating
           itself all day.
         </p>
-        <div className="feature-grid">
+        <div className="tools-list">
           {ambientTools.map((tool) => (
-            <article className="feature-card" key={tool.name}>
+            <article className="tool-row" key={tool.name}>
               <p className="tool-where">{tool.where}</p>
               <h3>{tool.name}</h3>
               <p>{tool.body}</p>
