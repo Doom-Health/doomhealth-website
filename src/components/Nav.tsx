@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react"
-import { nav } from "../content"
+import { AMBIENT_URL } from "../content"
+
+const platformMenu = [
+  { href: "/#voice", label: "Voice agents", desc: "Front office, answered around the clock" },
+  { href: "/#ambient", label: "Ambient scribe", desc: "The note, with linked evidence" },
+  { href: "/#revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
+  { href: "/#care", label: "Patient app", desc: "The record between visits" },
+]
 
 export function Nav({ currentPath = "/" }: { currentPath?: string }) {
   const [open, setOpen] = useState(false)
@@ -28,6 +35,7 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
   }, [])
 
   const close = () => setOpen(false)
+  const isCurrent = (href: string) => (href === currentPath ? "page" : undefined)
 
   return (
     <header className={scrolled || open ? "site-header scrolled" : "site-header"}>
@@ -41,16 +49,47 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
           className={open ? "nav-links open" : "nav-links"}
           aria-label="Primary"
         >
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={close}
-              aria-current={item.href === currentPath ? "page" : undefined}
-            >
-              {item.label}
+          <div className="nav-drop">
+            <a href="/#platform" onClick={close}>
+              Platform <span aria-hidden="true">▾</span>
             </a>
-          ))}
+            <div className="nav-drop-panel">
+              {platformMenu.map((item) => (
+                <a key={item.href} href={item.href} onClick={close}>
+                  <strong>{item.label}</strong>
+                  <span>{item.desc}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="nav-drop">
+            <a href="/ambient" onClick={close} aria-current={isCurrent("/ambient")}>
+              Ambient <span aria-hidden="true">▾</span>
+            </a>
+            <div className="nav-drop-panel">
+              <a href="/ambient" onClick={close} aria-current={isCurrent("/ambient")}>
+                <strong>Ambient in depth</strong>
+                <span>Copilot, corpus, labels, linked evidence</span>
+              </a>
+              <a href="/compare" onClick={close} aria-current={isCurrent("/compare")}>
+                <strong>Compare scribes</strong>
+                <span>Abridge, Suki, Heidi, Commure, OpenEvidence</span>
+              </a>
+              <a href={AMBIENT_URL} onClick={close}>
+                <strong>Open Ambient ↗</strong>
+                <span>The product, live</span>
+              </a>
+            </div>
+          </div>
+          <a href="/#patients" onClick={close}>
+            Patients
+          </a>
+          <a href="/#ehrs" onClick={close}>
+            EHRs
+          </a>
+          <a href="/pricing" onClick={close} aria-current={isCurrent("/pricing")}>
+            Pricing
+          </a>
           <a className="btn btn-small" href="/#pilot" onClick={close}>
             Request a pilot
           </a>

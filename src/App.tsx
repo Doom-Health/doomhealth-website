@@ -1,13 +1,15 @@
 import { Ambient } from "./components/Ambient"
+import { DayTimeline } from "./components/DayTimeline"
 import { Ehrs } from "./components/Ehrs"
 import { Footer } from "./components/Footer"
-import { Gap } from "./components/Gap"
 import { Hero } from "./components/Hero"
 import { Nav } from "./components/Nav"
 import { Note } from "./components/Note"
 import { Patient } from "./components/Patient"
 import { Pilot } from "./components/Pilot"
 import { Platform } from "./components/Platform"
+import { SetupSteps } from "./components/SetupSteps"
+import { TrustBand } from "./components/TrustBand"
 import { DocPage } from "./pages"
 import { isDocPath } from "./routes"
 import { useReveal } from "./useReveal"
@@ -32,12 +34,14 @@ export default function App() {
       ) : (
         <main id="top">
           <Hero />
-          <Gap />
+          <DayTimeline />
           <Platform />
           <Note />
           <Ambient />
           <Patient />
           <Ehrs />
+          <SetupSteps />
+          <TrustBand />
           <Pilot />
         </main>
       )}

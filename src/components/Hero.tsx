@@ -1,8 +1,32 @@
+import { useState } from "react"
 import { brief } from "../content"
 import { Spark } from "./Spark"
 import { YearStrip } from "./YearStrip"
 
+const personas = [
+  {
+    id: "owner",
+    label: "I run the practice",
+    dek: "Front office, documentation, and revenue on one record — priced flat per clinician, configured around your templates and your EHR.",
+  },
+  {
+    id: "clinician",
+    label: "I sign the notes",
+    dek: "Before a clinician prescribes, they see what changed: the chart, wearables and home devices, mood, diet, activity, and vaccines. The note cites its sources and writes back across 70+ EHRs.",
+  },
+  {
+    id: "system",
+    label: "I evaluate for a group",
+    dek: "Ambient, voice, revenue cycle, and the patient app on one clinical record. Pilot with a small clinician group and compare evidence, labels, and writeback before you commit.",
+  },
+] as const
+
+type PersonaId = (typeof personas)[number]["id"]
+
 export function Hero() {
+  const [persona, setPersona] = useState<PersonaId>("clinician")
+  const active = personas.find((item) => item.id === persona) ?? personas[1]
+
   return (
     <section className="hero hero--center" aria-labelledby="hero-title">
       <div className="wrap">
@@ -18,11 +42,29 @@ export function Hero() {
             doomhealth is the system for the front office, the note, the revenue
             cycle, and the patient between visits.
           </p>
-          <p className="dek" data-reveal data-d="3">
-            Before a clinician prescribes, they see what changed: the chart,
-            wearables and home devices, mood, diet, activity, and vaccines.
-            The note cites its sources and writes back across 70+ EHRs.
-          </p>
+
+          <div className="persona-picker" data-reveal data-d="3">
+            <p className="persona-q" id="persona-q">
+              Who&rsquo;s checking in?
+            </p>
+            <div className="persona-row" role="group" aria-labelledby="persona-q">
+              {personas.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={item.id === persona ? "persona persona--active" : "persona"}
+                  aria-pressed={item.id === persona}
+                  onClick={() => setPersona(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <p className="dek persona-dek" key={active.id}>
+              {active.dek}
+            </p>
+          </div>
+
           <div className="hero-actions" data-reveal data-d="4">
             <a className="btn" href="#pilot">
               Request a pilot
@@ -34,6 +76,11 @@ export function Hero() {
               Compare scribes
             </a>
           </div>
+          <p className="trust-row" data-reveal data-d="5">
+            70+ EHR writeback<span aria-hidden="true">·</span>HIPAA business associate
+            agreement<span aria-hidden="true">·</span>SOC 2 program<span aria-hidden="true">·</span>
+            $99 flat per clinician
+          </p>
         </div>
 
         <div data-reveal data-d="3">

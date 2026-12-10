@@ -1,35 +1,71 @@
-import { COMPANY, companyLinks, CONTACT_EMAIL, SITE_URL } from "../content"
+import { AMBIENT_URL, COMPANY, CONTACT_EMAIL, SITE_URL } from "../content"
 
 const year = new Date().getFullYear()
+
+const columns = [
+  {
+    heading: "Product",
+    links: [
+      { href: "/ambient", label: "Ambient in depth" },
+      { href: "/compare", label: "Compare scribes" },
+      { href: "/#platform", label: "Platform" },
+      { href: "/#ambient", label: "Ambient solution" },
+      { href: "/#patients", label: "Patient app" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { href: "/faq", label: "FAQ" },
+      { href: "/#pilot", label: "Request a pilot" },
+      { href: "/#ehrs", label: "EHR integrations" },
+      { href: AMBIENT_URL, label: "Open Ambient ↗" },
+    ],
+  },
+  {
+    heading: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of use" },
+      { href: "/compliance", label: "HIPAA & SOC 2" },
+    ],
+  },
+]
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
-        <div>
+        <div className="footer-brand">
           <a className="logo" href="/">
             {COMPANY}
           </a>
-          <nav className="footer-links" aria-label="Company">
-            {companyLinks.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
           <p>
             <a href={SITE_URL}>doomhealth.com</a>
             <span> · Mountain View · San Francisco</span>
           </p>
+          <p className="legal">
+            doomhealth supports clinicians and patients. It does not diagnose,
+            prescribe, or replace clinical judgment. Medication requests and
+            supply orders go to the practice. Patients should talk with their
+            clinician before changing treatment. Remote patient monitoring
+            depends on payer rules, eligible devices, and the practice’s own
+            billing.
+          </p>
         </div>
-        <p className="legal">
-          doomhealth supports clinicians and patients. It does not diagnose,
-          prescribe, or replace clinical judgment. Medication requests and
-          supply orders go to the practice. Patients should talk with their
-          clinician before changing treatment. Remote patient monitoring
-          depends on payer rules, eligible devices, and the practice’s own
-          billing.
-        </p>
+        <nav className="footer-cols" aria-label="Footer">
+          {columns.map((column) => (
+            <div className="footer-col" key={column.heading}>
+              <h3>{column.heading}</h3>
+              {column.links.map((item) => (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
         <p className="footer-mail">
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           <span>© {year} {COMPANY}</span>
