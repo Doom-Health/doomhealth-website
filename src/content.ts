@@ -26,8 +26,8 @@ export const companyLinks = [
 ]
 
 export const signals = [
-  { label: "Heart rate, sleep, activity", source: "Watch and wearable" },
-  { label: "Glucose and home blood pressure", source: "CGM and cuff" },
+  { label: "Medications and conditions", source: "Chart" },
+  { label: "Labs and vitals", source: "Chart" },
   { label: "Mood, anxiety, the shape of the week", source: "Patient log" },
   { label: "Diet, exercise, calories", source: "Daily record" },
   { label: "Vaccines and medications taken", source: "Chart and app" },
@@ -54,7 +54,7 @@ export const chapters = [
     title: "Ambient scribe and copilot",
     body: "The note, written from the visit and the year — ready to verify and sign.",
     points: [
-      "Chart context plus wearable and home-device trends",
+      "Chart context plus the patient’s own record",
       "Linked evidence on every line that uses the record",
       "Unlimited custom templates",
       "Clinician verifies and approves each template section",
@@ -94,24 +94,24 @@ export const flow = ["Lived", "Booked", "Heard", "Signed", "Paid"]
 
 export const brief = [
   {
-    label: "Resting heart rate",
-    value: "+12 bpm",
-    span: "over 6 weeks",
-    why: "since amlodipine",
+    label: "Blood pressure",
+    value: "138/86",
+    span: "latest visit reading",
+    why: "chart · trending up",
     points: [62, 64, 63, 66, 68, 70, 71, 74],
   },
   {
-    label: "Sleep",
-    value: "−40 min",
-    span: "a night",
-    why: "since sertraline",
+    label: "A1c",
+    value: "7.8%",
+    span: "up from 7.4",
+    why: "lab · 3 months",
     points: [78, 76, 74, 70, 68, 64, 60, 58],
   },
   {
-    label: "Fasting glucose",
-    value: "Down",
-    span: "since last visit",
-    why: "CGM, 30 days",
+    label: "Medications",
+    value: "3 active",
+    span: "1 refill due",
+    why: "chart",
     points: [88, 86, 84, 80, 78, 74, 72, 69],
   },
   {

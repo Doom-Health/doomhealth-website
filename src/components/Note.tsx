@@ -91,11 +91,10 @@ export function Note() {
               <Approve id="htn" approved={approved.htn} onToggle={toggle} />
             </div>
             <p>
-              Resting heart rate up 12 bpm over 6 weeks since starting
-              amlodipine. Home blood pressure averaging 128/78, down from
+              Blood pressure averaging 128/78 at the last two visits, down from
               146/92 last quarter. Continue current dose. Recheck in 4 weeks.
             </p>
-            <p className="cite">Home BP cuff, 6 weeks · Chart: amlodipine started 12 Mar</p>
+            <p className="cite">Office readings · Chart: amlodipine started 12 Mar</p>
           </section>
 
           <section className="note-block">
@@ -107,7 +106,7 @@ export function Note() {
               Fasting glucose trending down since the last visit. Diet log
               shows fewer late meals. Continue current plan.
             </p>
-            <p className="cite">CGM, 30 days · Patient app, diet</p>
+            <p className="cite">Lab results · Patient app, diet</p>
           </section>
 
           <section className="note-block">
@@ -120,7 +119,7 @@ export function Note() {
               night since sertraline was started. Discussed timing of the dose.
               Patient will keep the daily log.
             </p>
-            <p className="cite">Patient log · Chart: sertraline · Sleep record</p>
+            <p className="cite">Patient log · Chart: sertraline</p>
           </section>
 
           <section className="note-block">

@@ -2,7 +2,7 @@ const moments = [
   {
     time: "7:40 AM",
     title: "The brief is already open",
-    body: "Chart context and the patient’s year — medications, labs, wearables, mood, diet — assembled before the first visit, with sources attached.",
+    body: "Chart context and the patient’s year — medications, labs, mood, diet — assembled before the first visit, with sources attached.",
     tag: "the year, before the visit",
   },
   {

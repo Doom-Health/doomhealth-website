@@ -63,7 +63,7 @@ export function Patient() {
                 onClick={() => setOrdered((value) => !value)}
               >
                 <span>
-                  <strong>Home BP cuff</strong>
+                  <strong>Wound care kit</strong>
                   <small>Order supplies</small>
                 </span>
                 <em>{ordered ? "Ordered" : "Order"}</em>
@@ -72,12 +72,12 @@ export function Patient() {
               <h3>Today</h3>
               <ul className="today">
                 <li>
-                  <span>Sleep</span>
-                  <b>6h 10m</b>
+                  <span>Mood</span>
+                  <b>Steady</b>
                 </li>
                 <li>
                   <span>Activity</span>
-                  <b>6,240 steps</b>
+                  <b>Walked daily</b>
                 </li>
                 <li>
                   <span>Calories</span>

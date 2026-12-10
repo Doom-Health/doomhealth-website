@@ -12,7 +12,7 @@ const personas = [
   {
     id: "clinician",
     label: "I sign the notes",
-    dek: "Chart, wearables, mood, diet, activity, vaccines — seen before you prescribe, cited in the note, written back to 70+ EHRs.",
+    dek: "Chart and the patient’s record — mood, diet, activity, vaccines — seen before you prescribe, cited in the note, written back to 70+ EHRs.",
   },
   {
     id: "system",

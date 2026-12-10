@@ -185,7 +185,7 @@ function AmbientPage() {
             <p className="phase-when">Before</p>
             <h3>The chart, and the year</h3>
             <p>
-              Chart plus the patient’s year: wearables, home devices, mood, diet,
+              Chart plus the patient’s year: what the patient records between visits — mood, diet,
               activity, vaccines.
             </p>
           </div>
@@ -493,7 +493,6 @@ function Pricing() {
           </p>
           <ul>
             <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
-            <li>The patient’s year: wearables, home devices, mood, diet, activity, vaccines</li>
             <li>Linked evidence on every line that uses the record</li>
             <li>Unlimited custom templates</li>
             <li>The clinician verifies and approves each section, then signs</li>
@@ -522,7 +521,6 @@ function Pricing() {
           </p>
           <ul>
             <li>Chart context before the visit: medications, conditions, labs, prior notes</li>
-            <li>The patient’s year: wearables, home devices, mood, diet, activity, vaccines</li>
             <li>Linked evidence on every line that uses the record</li>
             <li>Unlimited custom templates</li>
             <li>The clinician verifies and approves each section, then signs</li>
@@ -568,7 +566,7 @@ const faqs = [
   },
   {
     q: "What does “the year” mean?",
-    a: "Chart context is the baseline: medications, conditions, labs, and prior notes. On top of that, the note can cite wearables, home blood pressure, glucose, mood, diet, activity, calories, and vaccines the patient has recorded.",
+    a: "Chart context is the baseline: medications, conditions, labs, and prior notes. On top of that, the note can cite mood, diet, activity, calories, and vaccines the patient has recorded.",
   },
   {
     q: "Can we use our own templates?",
@@ -681,7 +679,7 @@ function Privacy() {
           <li>Chart context the practice connects: medications, conditions, labs, and prior notes</li>
           <li>
             Information a patient chooses to record: mood, anxiety, vaccines, diet, exercise,
-            calories, and readings from wearables or home devices
+            calories
           </li>
           <li>Messages you send us, including a pilot request</li>
         </ul>
