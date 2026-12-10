@@ -4,9 +4,9 @@ import { YearStrip } from "./YearStrip"
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
+    <section className="hero hero--center" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div className="hero-copy hero-copy--center">
           <p className="kicker" data-reveal>
             Healthcare, around the visit
           </p>
@@ -34,32 +34,25 @@ export function Hero() {
               Compare scribes
             </a>
           </div>
-          <div data-reveal data-d="5">
-            <YearStrip />
-          </div>
         </div>
 
-        <aside
-          className="preview"
-          data-reveal
-          data-d="2"
-          aria-label="Example brief a clinician sees before the visit"
-        >
+        <div data-reveal data-d="3">
+          <YearStrip />
+        </div>
+
+        <aside className="brief-strip" data-reveal aria-label="Example brief a clinician sees before the visit">
           <header className="preview-top">
-            <span>Before the visit</span>
-            <span>Example</span>
+            <span>Before the visit — example brief</span>
+            <span>Primary care · hypertension, type 2 diabetes</span>
           </header>
-          <p className="preview-who">Primary care · hypertension, type 2 diabetes</p>
-          <ul className="brief">
+          <ul className="brief-strip-list">
             {brief.map((row, index) => (
               <li key={row.label}>
                 <Spark points={row.points} accent={index === 0} />
-                <div>
-                  <strong>{row.label}</strong>
-                  <span>
-                    {row.value} <em>{row.span}</em>
-                  </span>
-                </div>
+                <strong>{row.label}</strong>
+                <span>
+                  {row.value} <em>{row.span}</em>
+                </span>
                 <b>{row.why}</b>
               </li>
             ))}

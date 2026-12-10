@@ -42,7 +42,7 @@ export function Ambient() {
             The ambient solution in depth
           </a>
           <a className="btn btn-ghost" href="/compare">
-            Compare with Abridge, Suki, Heidi, and Commure
+            Compare with other scribes &amp; evidence tools
           </a>
           <a className="btn" href={AMBIENT_URL}>
             Open Ambient

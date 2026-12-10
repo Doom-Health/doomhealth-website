@@ -260,6 +260,10 @@ export const compareVendors = [
     name: "Commure",
     note: "Ambient documentation paired with administrative and revenue-cycle automation.",
   },
+  {
+    name: "OpenEvidence",
+    note: "AI evidence search for clinicians — cited answers from medical literature and guidelines, not a scribe.",
+  },
 ]
 
 export const compareRows: {
@@ -269,6 +273,7 @@ export const compareRows: {
   suki: CompareLevel
   heidi: CompareLevel
   commure: CompareLevel
+  openevidence: CompareLevel
 }[] = [
   {
     capability: "Ambient capture, drafted in the practice’s own template",
@@ -277,6 +282,7 @@ export const compareRows: {
     suki: "core",
     heidi: "core",
     commure: "core",
+    openevidence: "none",
   },
   {
     capability: "Writeback into the EHR of record",
@@ -285,6 +291,7 @@ export const compareRows: {
     suki: "core",
     heidi: "core",
     commure: "core",
+    openevidence: "none",
   },
   {
     capability: "Linked evidence beside every line that uses the record",
@@ -293,6 +300,7 @@ export const compareRows: {
     suki: "adjacent",
     heidi: "adjacent",
     commure: "adjacent",
+    openevidence: "none",
   },
   {
     capability: "Copilot that answers questions about this visit and chart, with citations",
@@ -301,6 +309,7 @@ export const compareRows: {
     suki: "adjacent",
     heidi: "adjacent",
     commure: "adjacent",
+    openevidence: "core",
   },
   {
     capability: "Curated medical corpus: guidelines, literature, and public-health guidance",
@@ -309,6 +318,7 @@ export const compareRows: {
     suki: "none",
     heidi: "none",
     commure: "none",
+    openevidence: "core",
   },
   {
     capability: "Drug-label library with pinned-version questions in chat",
@@ -317,6 +327,7 @@ export const compareRows: {
     suki: "none",
     heidi: "none",
     commure: "none",
+    openevidence: "adjacent",
   },
   {
     capability: "Prescribing decision support: sourced options, prerequisites, verification checks",
@@ -325,6 +336,7 @@ export const compareRows: {
     suki: "none",
     heidi: "adjacent",
     commure: "adjacent",
+    openevidence: "adjacent",
   },
   {
     capability: "Patient-context answers (medications, allergies, history) gated to the visit",
@@ -333,6 +345,7 @@ export const compareRows: {
     suki: "adjacent",
     heidi: "adjacent",
     commure: "adjacent",
+    openevidence: "none",
   },
   {
     capability: "Coding and revenue follow-through from the signed note",
@@ -341,6 +354,7 @@ export const compareRows: {
     suki: "adjacent",
     heidi: "adjacent",
     commure: "core",
+    openevidence: "none",
   },
   {
     capability: "Voice and front-office automation on the same record",
@@ -349,6 +363,7 @@ export const compareRows: {
     suki: "core",
     heidi: "none",
     commure: "core",
+    openevidence: "none",
   },
   {
     capability: "Patient app between visits that feeds the record",
@@ -357,5 +372,6 @@ export const compareRows: {
     suki: "none",
     heidi: "none",
     commure: "none",
+    openevidence: "none",
   },
 ]

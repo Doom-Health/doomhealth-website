@@ -233,9 +233,9 @@ function ComparePage() {
         <p className="kicker">Compare scribes</p>
         <h1>Every scribe writes a note. Not every scribe shows its evidence.</h1>
         <p className="lead">
-          Abridge, Suki, Heidi, Commure, and Ambient all turn a visit into a signed note.
-          They differ in what surrounds it — what the clinician can see, question, and
-          verify before signing.
+          Abridge, Suki, Heidi, and Commure turn a visit into a signed note; OpenEvidence
+          answers evidence questions with citations; Ambient does both. They differ in what
+          surrounds the note — what the clinician can see, question, and verify.
         </p>
       </div>
 
@@ -271,6 +271,7 @@ function ComparePage() {
                 <th scope="col">Suki</th>
                 <th scope="col">Heidi</th>
                 <th scope="col">Commure</th>
+                <th scope="col">OpenEvidence</th>
               </tr>
             </thead>
             <tbody>
@@ -282,6 +283,7 @@ function ComparePage() {
                   <td>{levelMark(row.suki)}</td>
                   <td>{levelMark(row.heidi)}</td>
                   <td>{levelMark(row.commure)}</td>
+                  <td>{levelMark(row.openevidence)}</td>
                 </tr>
               ))}
             </tbody>
@@ -484,7 +486,7 @@ const faqs = [
   },
   {
     q: "How is Ambient different from other AI scribes?",
-    a: "Most scribes, including Abridge, Suki, Heidi, and Commure, focus on turning the visit into a note and writing it back. Ambient adds a clinical evidence engine around the note: a copilot that answers from a curated corpus of guidelines, literature, and drug labels; linked evidence on every line; and prescribing guidance that is drafted from sources and verified before it is shown. The side-by-side comparison is on the compare page.",
+    a: "Most scribes, including Abridge, Suki, Heidi, and Commure, focus on turning the visit into a note and writing it back; OpenEvidence instead focuses on cited evidence search for clinicians. Ambient combines both: the ambient note, plus a clinical evidence engine around it — a copilot that answers from a curated corpus of guidelines, literature, and drug labels; linked evidence on every line; and prescribing guidance that is drafted from sources and verified before it is shown. The side-by-side comparison is on the compare page.",
   },
   {
     q: "What is the clinical evidence corpus?",
