@@ -153,7 +153,7 @@ function AmbientPage() {
         <div className="evidence-panel" aria-label="Example of a cited copilot answer">
           <p className="evidence-panel-head">
             <span className="live-dot" aria-hidden="true" />
-            Copilot · Label pinned — Oseltamivir phosphate
+            Copilot · Oseltamivir phosphate, label attached
           </p>
           <p className="evidence-q">Can I prescribe it for influenza?</p>
           <p className="evidence-a">
@@ -161,8 +161,7 @@ function AmbientPage() {
             symptomatic for no more than 48 hours. <span className="cite">1</span>
           </p>
           <p className="evidence-a">
-            For alcohol wipes and headache, the same check reverses: skin antisepsis,
-            topical only.{" "}
+            Alcohol wipes for headache? Outside the labeled use — it says so.{" "}
             <span className="cite">2</span>
           </p>
           <p className="evidence-foot">
@@ -212,8 +211,8 @@ function AmbientPage() {
           <p className="kicker kicker--light">Clinical evidence copilot</p>
           <h2 id="intent-title">It knows what kind of question it is.</h2>
           <p>
-            Each question type gets its own sources and rules. No matching source,
-            no invented answer.
+            Every question is answered in plain language — or honestly not answered.
+            Nothing invented.
           </p>
           <p className="intent-tags">
             <span>Note fidelity</span>
@@ -225,7 +224,7 @@ function AmbientPage() {
             <span>Drug label</span>
           </p>
           <p className="intent-note">
-            Visit chats know the encounter. The general assistant cannot reach a chart.
+            Inside a visit, it knows the encounter. Outside one, it can’t reach your chart.
           </p>
         </div>
         <div className="intent-example">
@@ -235,8 +234,8 @@ function AmbientPage() {
           </p>
           <p className="intent-q">What are the treatment options?</p>
           <p className="intent-a">
-            Options tied to the findings, prerequisites stated, checks listed.
-            Drafted from sources, then verified.{" "}
+            Options tied to this patient, prerequisites clear — ready to
+            decide, not just to read.{" "}
             <span className="cite cite--light">2</span>
           </p>
         </div>
@@ -262,27 +261,27 @@ function AmbientPage() {
       </section>
 
       <section className="doc-block-wide" data-reveal>
-        <h2>How a source becomes guidance</h2>
+        <h2>From question to confidence</h2>
         <ol className="pipeline-rail">
           <li>
-            <strong>Classify</strong>
-            <span>Intent first — each question type has its own sources and rules.</span>
+            <strong>Start with your question</strong>
+            <span>Asked the way you’d ask a colleague.</span>
           </li>
           <li>
-            <strong>Retrieve by topic</strong>
-            <span>Passages matched to the documented presentation, not raw keywords.</span>
+            <strong>Evidence matched to this patient</strong>
+            <span>Public sources, matched to the presentation — not generic answers.</span>
           </li>
           <li>
-            <strong>Draft from passages only</strong>
-            <span>Options name the indication, the match, and prerequisites.</span>
+            <strong>Options you can act on</strong>
+            <span>What applies here, and what must be true first.</span>
           </li>
           <li>
-            <strong>Verify independently</strong>
-            <span>Every claim checked against its citations; failures are withheld.</span>
+            <strong>Checked before it’s shown</strong>
+            <span>If it can’t be checked, it isn’t shown.</span>
           </li>
           <li>
-            <strong>Cite at the point of use</strong>
-            <span>Publisher, section, and version travel with the claim.</span>
+            <strong>Sources you can open</strong>
+            <span>Every claim traceable to where it came from.</span>
           </li>
         </ol>
       </section>
@@ -348,7 +347,7 @@ function ComparePage() {
         <h1>Every scribe writes a note. Not every scribe shows its evidence.</h1>
         <p className="lead">
           Abridge, Suki, Heidi, and Commure turn a visit into a signed note; OpenEvidence
-          answers evidence questions with citations; Ambient does both. They differ in what
+          answers evidence questions with sources shown; Ambient does both. They differ in what
           surrounds the note — what the clinician can see, question, and verify.
         </p>
       </div>
@@ -416,8 +415,7 @@ function ComparePage() {
           <article className="feature-card">
             <h3>Evidence for the assistant</h3>
             <p>
-              A copilot over guidelines, literature, and labels — classified by intent,
-              cited claim by claim.
+              Answers grounded in public medical sources, with their origins shown.
             </p>
           </article>
           <article className="feature-card">
@@ -436,8 +434,7 @@ function ComparePage() {
           <article className="feature-card">
             <h3>Verified decision support</h3>
             <p>
-              Prescribing options drafted from sources, independently verified, shown with
-              prerequisites and open checks. Unverified guidance is never shown.
+              Checked options with prerequisites stated — nothing unverified reaches you.
             </p>
           </article>
         </div>
@@ -599,11 +596,11 @@ const faqs = [
   },
   {
     q: "How is Ambient different from other AI scribes?",
-    a: "Most scribes, including Abridge, Suki, Heidi, and Commure, focus on turning the visit into a note and writing it back; OpenEvidence instead focuses on cited evidence search for clinicians. Ambient combines both: the ambient note, plus a clinical evidence engine around it — a copilot that answers from a curated corpus of guidelines, literature, and drug labels; linked evidence on every line; and prescribing guidance that is drafted from sources and verified before it is shown. The side-by-side comparison is on the compare page.",
+    a: "Most scribes, including Abridge, Suki, Heidi, and Commure, focus on turning the visit into a note and writing it back; OpenEvidence instead focuses on cited evidence search for clinicians. Ambient combines both: the ambient note, plus a clinical evidence engine around it — answers grounded in public medical sources; linked evidence on every line; and prescribing answers checked before they’re shown. The side-by-side comparison is on the compare page.",
   },
   {
     q: "What is the clinical evidence corpus?",
-    a: "Five public collections: DailyMed drug labels, NCI PDQ summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are classified by intent first, then matched to the right sources. The sources are linked on the ambient page.",
+    a: "Five public collections: DailyMed drug labels, NCI PDQ summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Questions are matched to the right kind of evidence before they’re answered. The sources are linked on the ambient page.",
   },
   {
     q: "Can I ask the copilot about a drug label?",
@@ -611,7 +608,7 @@ const faqs = [
   },
   {
     q: "Does the copilot make clinical decisions?",
-    a: "No. The copilot retrieves and cites evidence, drafts options tied to documented findings, and lists what still needs verification. The clinician decides and signs. If verification fails, Ambient shows the verified label facts or says it could not verify — it does not show unverified guidance.",
+    a: "No. Ambient brings the evidence to the clinician — checked, sourced, and ready to judge. The clinician decides and signs; anything unverified is withheld.",
   },
   {
     q: "How do we start?",
@@ -693,8 +690,8 @@ function Privacy() {
       <section className="doc-block">
         <h2>How we use it</h2>
         <p>
-          We use this information to run the product: prepare the note, answer a copilot
-          question with citations, write back to the EHR the practice uses, carry a medication
+          We use this information to run the product: prepare the note, answer copilot
+          questions with sources shown, write back to the EHR the practice uses, carry a medication
           or supply request to that practice, and respond when you write to us. We do not sell
           personal information.
         </p>

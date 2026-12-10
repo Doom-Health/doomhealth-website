@@ -52,7 +52,7 @@ export const chapters = [
     n: "02",
     kicker: "Documentation",
     title: "Ambient scribe and copilot",
-    body: "Chart and year in context before the visit. Drafted in your template during it; signed after. Every line linked.",
+    body: "The note, written from the visit and the year — ready to verify and sign.",
     points: [
       "Chart context plus wearable and home-device trends",
       "Linked evidence on every line that uses the record",
@@ -67,7 +67,7 @@ export const chapters = [
     n: "03",
     kicker: "Back office",
     title: "Revenue cycle",
-    body: "Charge capture and coding context from the signed note, with claim follow-through.",
+    body: "Getting paid starts at the signed note — coding carried through from the same encounter.",
     points: [
       "Charge capture from the visit",
       "Coding context tied to the note",
@@ -136,27 +136,27 @@ export const interests = [
 export const ambientFeatures = [
   {
     title: "Clinical evidence copilot",
-    body: "Ask about the visit, the patient, a drug, or the guidelines. It classifies the question first, then answers only from matching sources — and declines when none apply.",
+    body: "Ask about the visit, the patient, a drug, or the evidence. Answers in plain language, with sources — or an honest “nothing applies.”",
   },
   {
     title: "A curated medical corpus",
-    body: "Five public collections — FDA labels, NCI PDQ, CDC guidance, PubMed Central. Retrieval matches the documented presentation, not just keywords.",
+    body: "Guidance grounded in public medical sources — labels, guidelines, and literature, linked on this page.",
   },
   {
     title: "Drug labels, pinned to the chat",
-    body: "Pin an exact label version to the chat. Follow-ups keep it, and “can I use this for X?” is checked against the labeled indications.",
+    body: "The exact label stays with the conversation — and “can I use this for X?” is answered from what it actually allows.",
   },
   {
     title: "Linked evidence on every line",
-    body: "Every draft line and copilot claim carries its source, publisher, section, and version. Check it before you sign.",
+    body: "Trust every line: its source is one click away.",
   },
   {
     title: "Decision support that verifies itself",
-    body: "Guidance is drafted from sources, then independently verified. Unverified claims are withheld; the clinician decides.",
+    body: "Options arrive checked, with prerequisites and open questions — never unverified.",
   },
   {
     title: "Visit-aware, with boundaries",
-    body: "The scribe assistant knows the encounter. The general assistant cannot reach a chart — patient tools live only in visit chats.",
+    body: "Visit-aware where it should be, bounded where it must be.",
   },
 ]
 
@@ -197,7 +197,7 @@ export const ambientTools = [
   {
     name: "Macros",
     where: "Documentation tools → Macros",
-    body: "Saved wording assigned to a note section, with smart fields filled from the visit.",
+    body: "Repeated wording, written once — placed where it belongs, filled from the visit.",
   },
   {
     name: "Unlimited templates",
@@ -293,7 +293,7 @@ export const compareRows: {
     openevidence: "none",
   },
   {
-    capability: "Copilot that answers questions about this visit and chart, with citations",
+    capability: "Copilot that answers about this visit and chart, sources shown",
     ambient: "core",
     abridge: "adjacent",
     suki: "adjacent",

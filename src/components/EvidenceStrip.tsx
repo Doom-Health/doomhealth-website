@@ -11,7 +11,7 @@ const proofs = [
   },
   {
     title: "Verified guidance",
-    body: "Drafted from sources, independently verified, withheld when unverified.",
+    body: "Checked before it’s shown; withheld when unverified.",
   },
 ]
 

@@ -11,7 +11,7 @@ const steps = [
   },
   {
     title: "First signed notes, evidence attached",
-    body: "Clinicians verify and approve section by section from day one — linked evidence on every line, copilot citations behind every answer.",
+    body: "Clinicians verify and approve section by section from day one — linked evidence on every line, sources behind every answer.",
   },
 ]
 

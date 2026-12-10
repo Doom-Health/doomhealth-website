@@ -8,19 +8,19 @@ const moments = [
   {
     time: "9:15 AM",
     title: "Say it once. It’s in the note",
-    body: "The visit is heard and drafted into your template, section by section. Every line that uses the record links to the chart entry or the moment it was said.",
+    body: "Heard once, drafted in your template — every line traceable to where it came from.",
     tag: "linked, section by section",
   },
   {
     time: "12:10 PM",
     title: "A prescribing question, answered with sources",
-    body: "The label is pinned, the guidelines are searched, and the copilot returns cited options with prerequisites — or says plainly that nothing verified applies.",
+    body: "A prescribing question answered with evidence shown — or an honest “nothing verified applies.”",
     tag: "evidence, not memory",
   },
   {
     time: "2:40 PM",
     title: "The paperwork drafts itself",
-    body: "Referral and prior-authorization letters are drafted from the signed visit. Front-office items land matched to the right chart, nothing sent without a confirm.",
+    body: "Referrals and prior-auths drafted from the visit; front-office items matched to the right patient.",
     tag: "drafted, then approved",
   },
   {
