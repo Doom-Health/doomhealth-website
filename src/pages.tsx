@@ -14,9 +14,11 @@ import {
   type CompareLevel,
 } from "./content"
 import { Patient } from "./components/Patient"
+import { YearStrip } from "./components/YearStrip"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
+  "/mission": "Mission",
   "/platform": "Platform",
   "/ambient": "Ambient solution",
   "/compare": "Compare scribes",
@@ -42,6 +44,7 @@ export function DocPage({ path }: { path: DocPath }) {
 
   return (
     <main id="top" className={`doc doc-${path.slice(1)}`}>
+      {path === "/mission" && <MissionPage />}
       {path === "/platform" && <PlatformPage />}
       {path === "/ambient" && <AmbientPage />}
       {path === "/compare" && <ComparePage />}
@@ -65,6 +68,107 @@ function levelMark(level: CompareLevel) {
     <span className={`lvl lvl-${level}`} aria-label={LEVEL_LABEL[level]} title={LEVEL_LABEL[level]}>
       {level === "core" ? "●" : level === "adjacent" ? "◐" : "○"}
     </span>
+  )
+}
+
+function MissionPage() {
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero">
+        <p className="kicker">Mission</p>
+        <h1>See the full year before you prescribe.</h1>
+        <p className="lead">
+          A visit lasts fifteen minutes. A prescription lasts until the next one. Between
+          those visits, the patient lives a year of days — and that year is
+          already being recorded, just not seen.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <YearStrip />
+      </div>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>The year is already being recorded</h2>
+        <p>
+          On wrists, in homes, and in patients’ own words. Medicine rarely sees it. Closing
+          that gap is the mission.
+        </p>
+        <div className="feature-grid">
+          <article className="feature-card">
+            <p className="tool-where">On the wrist</p>
+            <h3>Wearables</h3>
+            <p>Activity, sleep, and heart rate — how the weeks actually went, not how they were remembered.</p>
+          </article>
+          <article className="feature-card">
+            <p className="tool-where">At home</p>
+            <h3>Home devices</h3>
+            <p>Blood pressure and glucose readings at home — trends between visits, not single office numbers.</p>
+          </article>
+          <article className="feature-card">
+            <p className="tool-where">In their words</p>
+            <h3>The patient’s log</h3>
+            <p>Mood, diet, symptoms, and questions — the context no device captures, in the patient’s own record.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>What changes when the year is visible</h2>
+        <div className="engine-list">
+          <article className="engine-row">
+            <p className="engine-index">01</p>
+            <div>
+              <h3>Safer prescribing</h3>
+              <p>Adherence, tolerance, and day-to-day effects are visible before a dose changes — not discovered at the next visit.</p>
+            </div>
+          </article>
+          <article className="engine-row">
+            <p className="engine-index">02</p>
+            <div>
+              <h3>Earlier intervention</h3>
+              <p>Drift caught in weeks, not quarters — a rising trend acted on while it is still small.</p>
+            </div>
+          </article>
+          <article className="engine-row">
+            <p className="engine-index">03</p>
+            <div>
+              <h3>Visits that start informed</h3>
+              <p>No blank chart, no re-asking what the record already knows. The clinician starts where the patient is.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>What we believe</h2>
+        <ul>
+          <li><strong>The patient owns their record.</strong> Their year is theirs to share — and to keep.</li>
+          <li><strong>The clinician decides, always.</strong> We bring the year and the evidence; judgment stays human.</li>
+          <li><strong>Evidence shown, never asserted.</strong> If a claim can’t be traced to its source, it doesn’t reach the chart.</li>
+        </ul>
+        <p>
+          Today, doomhealth starts with the chart and what the patient records in the app.
+          The mission is the rest of the year — every signal, in front of the clinician,
+          before the prescription.
+        </p>
+      </section>
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Help us close the gap</h2>
+          <p>Pilot Ambient with a small group of clinicians — and help shape what “the full year” means in practice.</p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/#pilot">
+            Request a pilot
+          </a>
+          <a className="btn btn-ghost" href="/platform">
+            See the platform
+          </a>
+        </p>
+      </div>
+    </div>
   )
 }
 

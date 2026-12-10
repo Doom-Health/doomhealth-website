@@ -26,6 +26,9 @@ export function TrustBand() {
         <header className="section-head" data-reveal>
           <p className="kicker">Trust</p>
           <h2 id="trust-title">The duty of care, <em>built in.</em></h2>
+          <p>
+            Why we build it this way — <a href="/mission">our mission</a>.
+          </p>
         </header>
 
         <div className="feature-grid">

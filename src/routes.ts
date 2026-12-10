@@ -1,4 +1,5 @@
 export const docPaths = [
+  "/mission",
   "/platform",
   "/ambient",
   "/compare",

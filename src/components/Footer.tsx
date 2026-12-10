@@ -16,6 +16,7 @@ const columns = [
   {
     heading: "Company",
     links: [
+      { href: "/mission", label: "Mission" },
       { href: "/faq", label: "FAQ" },
       { href: "/#pilot", label: "Request a pilot" },
       { href: "/#ehrs", label: "EHR integrations" },
