@@ -27,8 +27,11 @@ export function Hero() {
             <a className="btn" href="#pilot">
               Request a pilot
             </a>
-            <a className="btn btn-ghost" href="#platform">
-              See the platform
+            <a className="btn btn-ghost" href="/ambient">
+              Explore Ambient
+            </a>
+            <a className="btn btn-ghost" href="/compare">
+              Compare scribes
             </a>
           </div>
           <div data-reveal data-d="5">

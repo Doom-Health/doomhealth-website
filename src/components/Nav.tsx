@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { nav } from "../content"
 
-export function Nav() {
+export function Nav({ currentPath = "/" }: { currentPath?: string }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -42,7 +42,12 @@ export function Nav() {
           aria-label="Primary"
         >
           {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={close}>
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              aria-current={item.href === currentPath ? "page" : undefined}
+            >
               {item.label}
             </a>
           ))}

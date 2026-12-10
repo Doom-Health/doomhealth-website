@@ -26,7 +26,7 @@ export default function App() {
       <a className="skip" href="#top">
         Skip to content
       </a>
-      <Nav />
+      <Nav currentPath={path} />
       {isDocPath(path) ? (
         <DocPage path={path} />
       ) : (

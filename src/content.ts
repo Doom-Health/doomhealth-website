@@ -8,7 +8,8 @@ export const AMBIENT_YEAR = 999
 
 export const nav = [
   { href: "/#platform", label: "Platform" },
-  { href: AMBIENT_URL, label: "Ambient" },
+  { href: "/ambient", label: "Ambient" },
+  { href: "/compare", label: "Compare" },
   { href: "/#patients", label: "Patients" },
   { href: "/#ehrs", label: "EHRs" },
   { href: "/pricing", label: "Pricing" },
@@ -139,7 +140,7 @@ export const ambientFeatures = [
   },
   {
     title: "A curated medical corpus",
-    body: "78,011 documents and about 2.35 million passages from five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Retrieval is topic-aware, so a treatment question searches for options for the documented presentation, not just keywords.",
+    body: "Five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Retrieval is topic-aware, so a treatment question searches for options for the documented presentation, not just keywords.",
   },
   {
     title: "Drug labels, pinned to the chat",
@@ -162,30 +163,35 @@ export const ambientFeatures = [
 export const corpusSources = [
   {
     name: "openFDA drug labels",
+    link: "https://dailymed.nlm.nih.gov/dailymed/",
     covers: "Indications, boxed warnings, contraindications, dosing, warnings, and route for approved products — section by section.",
     guidance:
-      "The label source for medication and prescribing questions. Indication and safety sections are retrieved for a named drug, quoted in answers with publisher, section, and version, and pinned to the chat when the clinician attaches a label — so “can I use this for X?” is checked against the labeled indications, not memory.",
+      "The label source for medication questions. Indication and safety sections are retrieved for a named drug and cited with publisher, section, and version; pinned in chat, “can I use this for X?” is checked against the labeled indications.",
   },
   {
     name: "NCI PDQ summaries",
+    link: "https://www.cancer.gov/publications/pdq",
     covers: "Evidence-based cancer information and treatment summaries from the National Cancer Institute.",
     guidance:
       "The cancer source for published-evidence and treatment questions. PDQ passages are retrieved by condition topic and cited as clinical guidance when an option or recommendation rests on them.",
   },
   {
     name: "CDC MMWR and guidance",
+    link: "https://www.cdc.gov/mmwr/",
     covers: "Morbidity and Mortality Weekly Reports and CDC clinical guidance, attributed to CDC at the point of use.",
     guidance:
       "The public-health source for guideline questions. MMWR and CDC guidance passages back management and prevention recommendations in published-evidence answers, with CDC attribution carried into the answer.",
   },
   {
     name: "CDC infection control",
+    link: "https://www.cdc.gov/infection-control/",
     covers: "Infection-control and healthcare guidance for clinical settings.",
     guidance:
       "The infection-prevention source for exposure, isolation, and procedure questions. It is deliberately filtered out of unrelated treatment questions, so logistics passages never masquerade as treatment evidence.",
   },
   {
     name: "PubMed Central literature",
+    link: "https://pmc.ncbi.nlm.nih.gov/",
     covers: "Peer-reviewed full-text articles, including guidelines-adjacent evidence and clinical studies.",
     guidance:
       "The literature source. Study passages support or bound an option in treatment answers and are cited like any other passage — a study mention alone never establishes a prescribing option; the draft must link the option to the documented presentation and pass verification.",

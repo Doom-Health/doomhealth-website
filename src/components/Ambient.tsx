@@ -1,4 +1,4 @@
-import { AMBIENT_URL, ambientFeatures } from "../content"
+import { AMBIENT_URL, ambientFeatures, corpusSources } from "../content"
 
 export function Ambient() {
   return (
@@ -15,24 +15,13 @@ export function Ambient() {
           </p>
         </header>
 
-        <div className="stat-grid" data-reveal aria-label="Clinical evidence corpus at a glance">
-          <div className="stat">
-            <strong>78,011</strong>
-            <span>curated documents in the evidence corpus</span>
-          </div>
-          <div className="stat">
-            <strong>2.35M</strong>
-            <span>searchable passages from five public collections</span>
-          </div>
-          <div className="stat">
-            <strong>Drug labels</strong>
-            <span>pinned to a chat at an exact version, follow-ups included</span>
-          </div>
-          <div className="stat">
-            <strong>Every line</strong>
-            <span>linked to its entry, recording moment, or source passage</span>
-          </div>
-        </div>
+        <p className="intent-row" data-reveal aria-label="Clinical evidence sources">
+          {corpusSources.map((source) => (
+            <a key={source.name} href={source.link} target="_blank" rel="noreferrer">
+              {source.name} ↗
+            </a>
+          ))}
+        </p>
 
         <div className="feature-grid">
           {ambientFeatures.map((feature, index) => (
