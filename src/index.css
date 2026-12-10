@@ -3704,3 +3704,166 @@ body::before {
     animation: none;
   }
 }
+
+/* ---------- Per-page 3D moments ---------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(7deg) translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tick {
+  animation: tick-rise 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes tick-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.phone {
+  transform-style: preserve-3d;
+  animation: phone-float 7s ease-in-out infinite;
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: rotateY(-6deg) rotateX(2deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(4deg) rotateX(-1deg) translateY(-8px);
+  }
+}
+
+.price-card {
+  transform-style: preserve-3d;
+}
+
+.price-card .price {
+  transform: translateZ(28px);
+}
+
+.price-card .btn {
+  transform: translateZ(16px);
+}
+
+.faq-list details {
+  perspective: 800px;
+}
+
+.faq-list details[open] p {
+  animation: unfold 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+  transform-origin: 50% 0;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: rotateX(-65deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.doc-block-wide.is-in .compare-table .lvl {
+  display: inline-block;
+  animation: flip-in 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(2) .lvl {
+  animation-delay: 60ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(3) .lvl {
+  animation-delay: 120ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(4) .lvl {
+  animation-delay: 180ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(5) .lvl {
+  animation-delay: 240ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(6) .lvl {
+  animation-delay: 300ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(7) .lvl {
+  animation-delay: 360ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(8) .lvl {
+  animation-delay: 420ms;
+}
+
+.intent-example {
+  transform-style: preserve-3d;
+}
+
+.intent-example > * {
+  transform: translateZ(14px);
+}
+
+.engine-row {
+  transition:
+    background 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.engine-row:hover {
+  transform: perspective(900px) translateX(6px);
+}
+
+.source-row {
+  transition:
+    background 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.source-row:hover {
+  transform: perspective(900px) translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick,
+  .phone,
+  .faq-list details[open] p,
+  .doc-block-wide.is-in .compare-table .lvl {
+    animation: none;
+  }
+
+  .engine-row:hover,
+  .source-row:hover {
+    transform: none;
+  }
+}

@@ -15,6 +15,7 @@ export function YearStrip() {
               y1={visit ? 6 : 20}
               y2={visit ? 46 : 34}
               className={visit ? "tick visit" : "tick"}
+              style={{ animationDelay: `${i * 24}ms` }}
             />
           )
         })}
