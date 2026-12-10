@@ -6,6 +6,7 @@ import {
   COMPANY,
   CONTACT_EMAIL,
   ambientFeatures,
+  ambientTools,
   compareRows,
   compareVendors,
   corpusSources,
@@ -143,9 +144,51 @@ function AmbientPage() {
           <article className="feature-card" key={source.name}>
             <h3>{source.name}</h3>
             <p>{source.covers}</p>
+            <p>
+              <strong>In guidance:</strong> {source.guidance}
+            </p>
           </article>
         ))}
       </div>
+
+      <section className="doc-block">
+        <h2>How a source becomes guidance</h2>
+        <ol className="steps-list">
+          <li>
+            <strong>Classify the intent.</strong> Visit record, patient condition,
+            medication, treatment, published evidence, or label fact — each intent has
+            its own sources and rules, so a label question never borrows chart evidence
+            and a treatment question never borrows a drug’s marketing summary.
+          </li>
+          <li>
+            <strong>Retrieve by topic, not just keywords.</strong> The documented
+            presentation supplies the subjects — assessed conditions and findings — and
+            passages are matched to those topics across the five collections.
+          </li>
+          <li>
+            <strong>Draft only from retrieved passages.</strong> Options must name the
+            source-supported choice, the indication it rests on, how the findings match,
+            and prerequisites such as symptom timing.
+          </li>
+          <li>
+            <strong>Verify independently.</strong> A separate verification pass checks
+            every statement against its cited sources. Unverified claims are withheld,
+            and a failed verification degrades to verified label facts or an honest
+            “couldn’t verify” — never to a guess.
+          </li>
+          <li>
+            <strong>Cite at the point of use.</strong> Publisher (CDC, NCI, FDA label),
+            section, and version travel with the claim into the note and the copilot
+            answer, so the clinician can open the source before signing.
+          </li>
+        </ol>
+        <p>
+          Retrieval also excludes what should not answer the question: infection-control
+          logistics do not answer a treatment question, a different condition that merely
+          mentions a symptom is ignored, and raw patient text is never sent to the corpus
+          as a search embedding.
+        </p>
+      </section>
 
       <section className="doc-block">
         <h2>Drug labels you can pin and question</h2>
@@ -196,6 +239,24 @@ function AmbientPage() {
           <article className="feature-card" key={feature.title}>
             <h3>{feature.title}</h3>
             <p>{feature.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <section className="doc-block" id="tools">
+        <h2>Dot phrases, macros, templates — the writing surface</h2>
+        <p>
+          The note is drafted for the clinician, but it is still the clinician’s document.
+          These tools are how a practice makes Ambient write the way it already writes —
+          and how much of that writing it stops repeating by hand.
+        </p>
+      </section>
+      <div className="feature-grid">
+        {ambientTools.map((tool) => (
+          <article className="feature-card" key={tool.name}>
+            <p className="tool-where">{tool.where}</p>
+            <h3>{tool.name}</h3>
+            <p>{tool.body}</p>
           </article>
         ))}
       </div>
@@ -444,6 +505,14 @@ const faqs = [
   {
     q: "Can we use our own templates?",
     a: "Yes. A practice can keep as many templates as it uses. The draft follows that structure, section by section, and each section is approved before the note is ready to sign.",
+  },
+  {
+    q: "What are dot phrases and macros?",
+    a: "Both live in Documentation tools. A dot phrase is your own shortcut that expands to saved wording while you edit. A macro is a saved block assigned to a note section, inserted during review; it can be fixed text in your exact wording, or include a smart field that fills a placeholder from the visit.",
+  },
+  {
+    q: "Can we really use unlimited templates?",
+    a: "Yes. A practice can keep as many note templates as it uses, by specialty or visit type. Ambient drafts into the chosen template section by section, custom formatting rules set the default style per section or note-wide, and the clinician approves each section before signing. There is no per-template or per-note charge.",
   },
   {
     q: "Which EHRs does it write to?",

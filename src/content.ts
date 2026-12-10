@@ -163,22 +163,75 @@ export const corpusSources = [
   {
     name: "openFDA drug labels",
     covers: "Indications, boxed warnings, contraindications, dosing, warnings, and route for approved products — section by section.",
+    guidance:
+      "The label source for medication and prescribing questions. Indication and safety sections are retrieved for a named drug, quoted in answers with publisher, section, and version, and pinned to the chat when the clinician attaches a label — so “can I use this for X?” is checked against the labeled indications, not memory.",
   },
   {
     name: "NCI PDQ summaries",
     covers: "Evidence-based cancer information and treatment summaries from the National Cancer Institute.",
+    guidance:
+      "The cancer source for published-evidence and treatment questions. PDQ passages are retrieved by condition topic and cited as clinical guidance when an option or recommendation rests on them.",
   },
   {
     name: "CDC MMWR and guidance",
     covers: "Morbidity and Mortality Weekly Reports and CDC clinical guidance, attributed to CDC at the point of use.",
+    guidance:
+      "The public-health source for guideline questions. MMWR and CDC guidance passages back management and prevention recommendations in published-evidence answers, with CDC attribution carried into the answer.",
   },
   {
     name: "CDC infection control",
     covers: "Infection-control and healthcare guidance for clinical settings.",
+    guidance:
+      "The infection-prevention source for exposure, isolation, and procedure questions. It is deliberately filtered out of unrelated treatment questions, so logistics passages never masquerade as treatment evidence.",
   },
   {
     name: "PubMed Central literature",
     covers: "Peer-reviewed full-text articles, including guidelines-adjacent evidence and clinical studies.",
+    guidance:
+      "The literature source. Study passages support or bound an option in treatment answers and are cited like any other passage — a study mention alone never establishes a prescribing option; the draft must link the option to the documented presentation and pass verification.",
+  },
+]
+
+export const ambientTools = [
+  {
+    name: "Dot phrases",
+    where: "Documentation tools",
+    body: "Your own shorthand shortcuts for text you reuse while editing — type the shortcut and the saved wording comes back. Built for the sentences a practice repeats all day, without leaving the note to hunt for them.",
+  },
+  {
+    name: "Macros",
+    where: "Documentation tools → Macros",
+    body: "Saved blocks of wording assigned to the note section where they belong, with the criteria for when they apply. Fixed text keeps your exact wording; a smart field can fill a placeholder from the visit. Insert a saved macro during review from the intended section.",
+  },
+  {
+    name: "Unlimited templates",
+    where: "Note templates",
+    body: "As many templates as the practice actually uses — by specialty, visit type, or clinician. Ambient drafts into the chosen template, section by section, and the clinician approves each section before signing. No per-template purchase and no per-note fee.",
+  },
+  {
+    name: "Custom formatting",
+    where: "Documentation tools → Custom formatting",
+    body: "The template’s default style, in your rules: a formatting rule beside one section, or note-wide rules under Overall Rules — for example, grouping the history by topic and keeping dates beside the events they describe. Preview samples before you rely on a rule.",
+  },
+  {
+    name: "Linked evidence pane",
+    where: "Note history → Linked evidence",
+    body: "Where every detail came from, after the visit. Open Linked evidence beneath a section, select a numbered excerpt to read the surrounding lines, or jump to the exact moment in the transcript with Open in transcript.",
+  },
+  {
+    name: "Smart Update / Smart Edit",
+    where: "AI actions on a section",
+    body: "Section-level revision on instruction — “put the reported timeline first and retain each date as documented.” You describe the specific change, read the revised section, and only then copy it into the signed record.",
+  },
+  {
+    name: "Note templates & preferences",
+    where: "Documentation tools",
+    body: "Template choices and note defaults in one place, so the next visit starts from the practice’s standards instead of a blank page.",
+  },
+  {
+    name: "Dictation & voice commands",
+    where: "Ambient editor",
+    body: "Speak into any editor field, and use Voice commands — the screen lists the exact phrases the editor recognizes and what each one does — for hands-free control while reviewing.",
   },
 ]
 

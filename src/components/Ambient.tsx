@@ -43,6 +43,11 @@ export function Ambient() {
           ))}
         </div>
 
+        <p className="dek" data-reveal>
+          And the writing surface around it — dot phrases, macros, unlimited templates,
+          and custom formatting — explained on the <a href="/ambient">Ambient page</a>.
+        </p>
+
         <p className="hero-actions" data-reveal>
           <a className="btn btn-ghost" href="/ambient">
             The ambient solution in depth

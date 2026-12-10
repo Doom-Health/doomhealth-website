@@ -1358,6 +1358,30 @@ p {
   line-height: 1.55;
 }
 
+.tool-where {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.steps-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 12px;
+  max-width: 42rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.steps-list strong {
+  color: var(--ink);
+}
+
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
