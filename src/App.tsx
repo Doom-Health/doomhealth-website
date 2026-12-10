@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { DayTimeline } from "./components/DayTimeline"
 import { EvidenceStrip } from "./components/EvidenceStrip"
 import { Ehrs } from "./components/Ehrs"
@@ -21,6 +22,36 @@ function currentPath() {
 export default function App() {
   useReveal()
   const path = currentPath()
+
+  // Pointer-tracked 3D tilt on cards and panels (fine pointers only,
+  // disabled for reduced-motion users).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!window.matchMedia("(pointer: fine)").matches) return
+    const elements = document.querySelectorAll<HTMLElement>(
+      ".feature-card, .evidence-panel, .brief-strip, .vendor-card, .timeline-card",
+    )
+    const cleanups: (() => void)[] = []
+    elements.forEach((el) => {
+      const onMove = (event: MouseEvent) => {
+        const rect = el.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / rect.width - 0.5
+        const y = (event.clientY - rect.top) / rect.height - 0.5
+        el.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-2px)`
+      }
+      const onLeave = () => {
+        el.style.transform = ""
+      }
+      el.addEventListener("mousemove", onMove)
+      el.addEventListener("mouseleave", onLeave)
+      cleanups.push(() => {
+        el.removeEventListener("mousemove", onMove)
+        el.removeEventListener("mouseleave", onLeave)
+        el.style.transform = ""
+      })
+    })
+    return () => cleanups.forEach((fn) => fn())
+  }, [])
 
   return (
     <>

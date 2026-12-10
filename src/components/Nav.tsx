@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AMBIENT_URL } from "../content"
 
 const platformMenu = [
@@ -11,9 +11,17 @@ const platformMenu = [
 export function Nav({ currentPath = "/" }: { currentPath?: string }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const ratio = max > 0 ? window.scrollY / max : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`
+      }
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -39,6 +47,7 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
 
   return (
     <header className={scrolled || open ? "site-header scrolled" : "site-header"}>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <div className="wrap nav-bar">
         <a className="logo" href="/" onClick={close}>
           <Trace />

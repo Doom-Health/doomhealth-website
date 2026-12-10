@@ -3540,3 +3540,167 @@ body::before {
 .site-footer {
   padding-top: 56px;
 }
+
+/* ---------- Motion + 3D layer (Open Design ease tokens) ---------- */
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #e8a04c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 30;
+}
+
+[data-reveal] {
+  transform: perspective(900px) rotateX(7deg) translateY(28px);
+  transform-origin: 50% 100%;
+}
+
+[data-reveal].is-in {
+  transform: none;
+}
+
+.amb-hero {
+  perspective: 1200px;
+}
+
+.evidence-panel {
+  transform-style: preserve-3d;
+}
+
+.evidence-panel > * {
+  transform: translateZ(22px);
+}
+
+.brief-strip {
+  transform: perspective(1200px);
+  transform-style: preserve-3d;
+}
+
+.brief-strip-list li {
+  transform: translateZ(10px);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 114px;
+  top: 30px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(155, 91, 50, 0.18);
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+@keyframes cell-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.doc-block-wide.is-in .compare-table tbody td {
+  animation: cell-pop 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(2) td {
+  animation-delay: 60ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(3) td {
+  animation-delay: 120ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(4) td {
+  animation-delay: 180ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(5) td {
+  animation-delay: 240ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(6) td {
+  animation-delay: 300ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(7) td {
+  animation-delay: 360ms;
+}
+
+.doc-block-wide.is-in .compare-table tbody tr:nth-child(8) td {
+  animation-delay: 420ms;
+}
+
+.cta-band {
+  background-size: 180% 100%;
+  animation: band-shift 9s ease-in-out infinite alternate;
+}
+
+@keyframes band-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.hero--center h1 em {
+  background-size: 200% auto;
+  animation: shine-slide 7s ease-in-out infinite alternate;
+}
+
+@keyframes shine-slide {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+.doc::before {
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+
+@media (max-width: 760px) {
+  .timeline-item::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-band,
+  .hero--center h1 em,
+  .doc::before,
+  .timeline-item::before {
+    animation: none;
+  }
+
+  .doc-block-wide.is-in .compare-table tbody td {
+    animation: none;
+  }
+}
