@@ -137,9 +137,8 @@ function AmbientPage() {
           <p className="kicker">Ambient solution</p>
           <h1>Ambient, with the evidence attached.</h1>
           <p className="lead">
-            A scribe that drafts the note — and a clinical evidence engine behind the
-            clinician. Linked lines, cited answers, labels you can pin, guidance that is
-            verified before it is shown.
+            A scribe that drafts the note — plus an evidence engine behind the clinician.
+            Linked lines, cited answers, verified guidance.
           </p>
           <p className="hero-actions">
             <a className="btn" href={AMBIENT_URL}>
@@ -162,8 +161,8 @@ function AmbientPage() {
             symptomatic for no more than 48 hours. <span className="cite">1</span>
           </p>
           <p className="evidence-a">
-            For alcohol wipes and headache, the same check answers in reverse: the label
-            establishes skin antisepsis, topical only — not headache treatment.{" "}
+            For alcohol wipes and headache, the same check reverses: skin antisepsis,
+            topical only.{" "}
             <span className="cite">2</span>
           </p>
           <p className="evidence-foot">
@@ -187,24 +186,22 @@ function AmbientPage() {
             <p className="phase-when">Before</p>
             <h3>The chart, and the year</h3>
             <p>
-              Medications, conditions, labs, prior notes — plus wearables, home devices,
-              mood, diet, activity, and vaccines the patient recorded.
+              Chart plus the patient’s year: wearables, home devices, mood, diet,
+              activity, vaccines.
             </p>
           </div>
           <div className="phase">
             <p className="phase-when">During</p>
             <h3>Listened, drafted in your template</h3>
             <p>
-              Drafted section by section into the practice’s own template, with the scribe
-              assistant available mid-visit.
+              Drafted into your template, section by section — copilot available mid-visit.
             </p>
           </div>
           <div className="phase">
             <p className="phase-when">After</p>
             <h3>Verified, signed, written back</h3>
             <p>
-              The clinician approves each section and signs. Ambient writes back to the
-              EHR and feeds coding context and revenue follow-through.
+              Approve, sign, write back. Coding context comes from the same encounter.
             </p>
           </div>
         </div>
@@ -215,9 +212,8 @@ function AmbientPage() {
           <p className="kicker kicker--light">Clinical evidence copilot</p>
           <h2 id="intent-title">It knows what kind of question it is.</h2>
           <p>
-            “Is the note accurate?” and “What are the treatment options?” need different
-            sources and different rules. The copilot classifies the intent first, answers
-            only from those sources — and declines plainly when none apply.
+            Each question type gets its own sources and rules. No matching source,
+            no invented answer.
           </p>
           <p className="intent-tags">
             <span>Note fidelity</span>
@@ -229,20 +225,18 @@ function AmbientPage() {
             <span>Drug label</span>
           </p>
           <p className="intent-note">
-            The assistant inside a visit is visit-aware. The general assistant has no
-            chart access at all — patient-data tools exist only inside a visit chat.
+            Visit chats know the encounter. The general assistant cannot reach a chart.
           </p>
         </div>
         <div className="intent-example">
           <p className="intent-q">What did the patient report?</p>
           <p className="intent-a">
-            Fever, generalized body aches, runny nose, and a bad cough — each line linked
-            to the note or transcript moment it came from. <span className="cite cite--light">1</span>
+            Fever, body aches, runny nose, cough — linked to note and transcript. <span className="cite cite--light">1</span>
           </p>
           <p className="intent-q">What are the treatment options?</p>
           <p className="intent-a">
-            Options tied to the documented presentation, with timing prerequisites and
-            open checks listed — drafted from sources, then verified.{" "}
+            Options tied to the findings, prerequisites stated, checks listed.
+            Drafted from sources, then verified.{" "}
             <span className="cite cite--light">2</span>
           </p>
         </div>
@@ -251,8 +245,7 @@ function AmbientPage() {
       <section className="doc-block-wide" data-reveal>
         <h2>The corpus behind the answers</h2>
         <p>
-          Five public collections — never the open web, never model memory alone. Each
-          source links out and states how it is used in guidance.
+          Five public sources. Each links out and states its role in guidance.
         </p>
         <div className="source-list">
           {corpusSources.map((source) => (
@@ -427,24 +420,21 @@ function ComparePage() {
           <article className="feature-card">
             <h3>Evidence for the assistant</h3>
             <p>
-              A copilot over a curated corpus — guidelines, literature, CDC and NCI
-              sources — classified by intent and cited claim by claim, with honest
-              declines when nothing applies.
+              A copilot over guidelines, literature, and labels — classified by intent,
+              cited claim by claim.
             </p>
           </article>
           <article className="feature-card">
             <h3>Labels you can pin</h3>
             <p>
-              Searchable drug labels by section, pinned to a chat at an exact version.
-              Follow-ups stay on the chosen label; “can I use this for X?” is answered
-              from the labeled indications.
+              Exact-version labels pinned to the chat; follow-ups stay on the chosen label.
             </p>
           </article>
           <article className="feature-card">
             <h3>Linked evidence on the note</h3>
             <p>
-              Lines that use the record carry their source into the draft, and fidelity
-              checks show what the transcript contradicts or the note omits.
+              Lines carry their source into the draft; fidelity checks show contradictions
+              and omissions.
             </p>
           </article>
           <article className="feature-card">

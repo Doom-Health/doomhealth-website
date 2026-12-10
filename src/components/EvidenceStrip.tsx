@@ -3,15 +3,15 @@ import { corpusSources } from "../content"
 const proofs = [
   {
     title: "Linked evidence",
-    body: "Every line that uses the record links to its chart entry, recording moment, or source passage.",
+    body: "Every line links to its chart entry, recording moment, or passage.",
   },
   {
     title: "Pinned drug labels",
-    body: "Pin an exact label version in chat; follow-ups stay on it, and “can I use this for X?” uses the labeled indications.",
+    body: "Exact-version labels stay pinned across follow-ups; “can I use this for X?” uses the indications.",
   },
   {
     title: "Verified guidance",
-    body: "Prescribing answers are drafted from sources, independently verified, and withheld when they fail.",
+    body: "Drafted from sources, independently verified, withheld when unverified.",
   },
 ]
 

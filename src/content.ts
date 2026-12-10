@@ -39,7 +39,7 @@ export const chapters = [
     n: "01",
     kicker: "Front office",
     title: "Voice agents",
-    body: "The practice line gets answered. Patients schedule, reschedule, request a refill, or reach the right visit. What was said is written into the chart, and the front desk keeps its attention on the people in the room.",
+    body: "The practice line, answered. Scheduling, refills, and routing — written into the chart.",
     points: [
       "Scheduling and rescheduling",
       "Medication refill requests",
@@ -52,7 +52,7 @@ export const chapters = [
     n: "02",
     kicker: "Documentation",
     title: "Ambient scribe and copilot",
-    body: "Before the encounter, doomhealth pulls the chart — medications, conditions, labs, prior notes — and the year the patient has been living. During the visit it listens. Afterward the draft follows the practice's template, with linked evidence on every line that uses the record. The clinician verifies and approves each section, then signs.",
+    body: "Chart and year in context before the visit. Drafted in your template during it; signed after. Every line linked.",
     points: [
       "Chart context plus wearable and home-device trends",
       "Linked evidence on every line that uses the record",
@@ -67,7 +67,7 @@ export const chapters = [
     n: "03",
     kicker: "Back office",
     title: "Revenue cycle",
-    body: "The signed note is where getting paid begins. doomhealth carries charge capture, coding context, and claim follow-through from that same encounter. Device data and review time are already in the note — the record remote patient monitoring needs.",
+    body: "Charge capture and coding context from the signed note, with claim follow-through.",
     points: [
       "Charge capture from the visit",
       "Coding context tied to the note",
@@ -80,7 +80,7 @@ export const chapters = [
     n: "04",
     kicker: "Patient care",
     title: "The app between visits",
-    body: "Patients request medications, order medical supplies, and keep a plain record of daily life: mood, anxiety, vaccines, diet, exercise, and calories. That bookkeeping is theirs. It is also what the clinician sees before prescribing.",
+    body: "Medication requests, supplies, mood, diet, activity, vaccines — the record between visits, shared with the practice.",
     points: [
       "Medication requests and medical supplies",
       "Mood, anxiety, and how the day went",
@@ -136,27 +136,27 @@ export const interests = [
 export const ambientFeatures = [
   {
     title: "Clinical evidence copilot",
-    body: "Ask about this visit, this patient, a drug, or the guidelines. The copilot first classifies what kind of question it is — note accuracy, visit record, patient condition, medication, treatment, published evidence, or a label fact — then answers only from the sources for that kind of question, and says so plainly when none apply.",
+    body: "Ask about the visit, the patient, a drug, or the guidelines. It classifies the question first, then answers only from matching sources — and declines when none apply.",
   },
   {
     title: "A curated medical corpus",
-    body: "Five public collections: openFDA drug labels, NCI PDQ cancer summaries, CDC MMWR and guidance, CDC infection-control guidance, and PubMed Central literature. Retrieval is topic-aware, so a treatment question searches for options for the documented presentation, not just keywords.",
+    body: "Five public collections — FDA labels, NCI PDQ, CDC guidance, PubMed Central. Retrieval matches the documented presentation, not just keywords.",
   },
   {
     title: "Drug labels, pinned to the chat",
-    body: "Find a product label, pin its exact version into the conversation, and ask about indications, boxed warnings, contraindications, dosing, or route. Follow-ups keep the pinned version, and “can I use this for X?” is answered from the labeled indications — not with unrelated label facts.",
+    body: "Pin an exact label version to the chat. Follow-ups keep it, and “can I use this for X?” is checked against the labeled indications.",
   },
   {
     title: "Linked evidence on every line",
-    body: "Every line of the draft and every copilot claim carries its source: the chart entry, the transcript moment, the device reading, or the corpus passage — with publisher, section, and version. The clinician can check before signing instead of trusting a summary.",
+    body: "Every draft line and copilot claim carries its source, publisher, section, and version. Check it before you sign.",
   },
   {
     title: "Decision support that verifies itself",
-    body: "Prescribing guidance is drafted from retrieved sources, then independently verified before it is shown. Options are tied to documented findings with their prerequisites (such as symptom timing), and unverified claims are withheld. The clinician still verifies, decides, and signs.",
+    body: "Guidance is drafted from sources, then independently verified. Unverified claims are withheld; the clinician decides.",
   },
   {
     title: "Visit-aware, with boundaries",
-    body: "The scribe assistant knows the encounter: what was said, what the chart holds, and what the note claims. The general assistant on the home page has no visit context and cannot reach into a chart — patient-data tools only exist inside a visit-anchored chat.",
+    body: "The scribe assistant knows the encounter. The general assistant cannot reach a chart — patient tools live only in visit chats.",
   },
 ]
 
@@ -166,35 +166,35 @@ export const corpusSources = [
     link: "https://dailymed.nlm.nih.gov/dailymed/",
     covers: "Indications, boxed warnings, contraindications, dosing, warnings, and route for approved products — section by section.",
     guidance:
-      "The label source for medication questions. Indication and safety sections are retrieved for a named drug and cited with publisher, section, and version; pinned in chat, “can I use this for X?” is checked against the labeled indications.",
+      "Retrieved for named-drug questions; cited with publisher, section, and version. Pinned in chat for follow-ups.",
   },
   {
     name: "NCI PDQ summaries",
     link: "https://www.cancer.gov/publications/pdq",
     covers: "Evidence-based cancer information and treatment summaries from the National Cancer Institute.",
     guidance:
-      "The cancer source for published-evidence and treatment questions. PDQ passages are retrieved by condition topic and cited as clinical guidance when an option or recommendation rests on them.",
+      "Retrieved by condition for published-evidence and treatment questions.",
   },
   {
     name: "CDC MMWR and guidance",
     link: "https://www.cdc.gov/mmwr/",
     covers: "Morbidity and Mortality Weekly Reports and CDC clinical guidance, attributed to CDC at the point of use.",
     guidance:
-      "The public-health source for guideline questions. MMWR and CDC guidance passages back management and prevention recommendations in published-evidence answers, with CDC attribution carried into the answer.",
+      "Backs guideline recommendations, with CDC attribution in the answer.",
   },
   {
     name: "CDC infection control",
     link: "https://www.cdc.gov/infection-control/",
     covers: "Infection-control and healthcare guidance for clinical settings.",
     guidance:
-      "The infection-prevention source for exposure, isolation, and procedure questions. It is deliberately filtered out of unrelated treatment questions, so logistics passages never masquerade as treatment evidence.",
+      "Used for exposure and prevention questions — filtered out of treatment questions.",
   },
   {
     name: "PubMed Central literature",
     link: "https://pmc.ncbi.nlm.nih.gov/",
     covers: "Peer-reviewed full-text articles, including guidelines-adjacent evidence and clinical studies.",
     guidance:
-      "The literature source. Study passages support or bound an option in treatment answers and are cited like any other passage — a study mention alone never establishes a prescribing option; the draft must link the option to the documented presentation and pass verification.",
+      "Supports or bounds an option; never sufficient alone to prescribe.",
   },
 ]
 
@@ -202,42 +202,42 @@ export const ambientTools = [
   {
     name: "Dot phrases",
     where: "Documentation tools",
-    body: "Your own shorthand shortcuts for text you reuse while editing — type the shortcut and the saved wording comes back. Built for the sentences a practice repeats all day, without leaving the note to hunt for them.",
+    body: "Your shortcuts for repeated wording — type one, get the saved text back.",
   },
   {
     name: "Macros",
     where: "Documentation tools → Macros",
-    body: "Saved blocks of wording assigned to the note section where they belong, with the criteria for when they apply. Fixed text keeps your exact wording; a smart field can fill a placeholder from the visit. Insert a saved macro during review from the intended section.",
+    body: "Saved wording assigned to a note section, with smart fields filled from the visit.",
   },
   {
     name: "Unlimited templates",
     where: "Note templates",
-    body: "As many templates as the practice actually uses — by specialty, visit type, or clinician. Ambient drafts into the chosen template, section by section, and the clinician approves each section before signing. No per-template purchase and no per-note fee.",
+    body: "As many templates as you use. Drafted section by section; no per-note fee.",
   },
   {
     name: "Custom formatting",
     where: "Documentation tools → Custom formatting",
-    body: "The template’s default style, in your rules: a formatting rule beside one section, or note-wide rules under Overall Rules — for example, grouping the history by topic and keeping dates beside the events they describe. Preview samples before you rely on a rule.",
+    body: "Your style rules, per section or note-wide — previewed before you rely on them.",
   },
   {
     name: "Linked evidence pane",
     where: "Note history → Linked evidence",
-    body: "Where every detail came from, after the visit. Open Linked evidence beneath a section, select a numbered excerpt to read the surrounding lines, or jump to the exact moment in the transcript with Open in transcript.",
+    body: "After the visit: open the excerpt, read its context, or jump to the transcript moment.",
   },
   {
     name: "Smart Update / Smart Edit",
     where: "AI actions on a section",
-    body: "Section-level revision on instruction — “put the reported timeline first and retain each date as documented.” You describe the specific change, read the revised section, and only then copy it into the signed record.",
+    body: "Describe the revision, read the result, then copy it in — nothing lands unreviewed.",
   },
   {
     name: "Note templates & preferences",
     where: "Documentation tools",
-    body: "Template choices and note defaults in one place, so the next visit starts from the practice’s standards instead of a blank page.",
+    body: "Template choices and defaults in one place — no blank-page starts.",
   },
   {
     name: "Dictation & voice commands",
     where: "Ambient editor",
-    body: "Speak into any editor field, and use Voice commands — the screen lists the exact phrases the editor recognizes and what each one does — for hands-free control while reviewing.",
+    body: "Speak into the editor; Voice commands lists every phrase it recognizes.",
   },
 ]
 

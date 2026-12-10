@@ -7,17 +7,17 @@ const personas = [
   {
     id: "owner",
     label: "I run the practice",
-    dek: "Front office, documentation, and revenue on one record — priced flat per clinician, configured around your templates and your EHR.",
+    dek: "Front office, documentation, and revenue on one record. Flat per-clinician pricing, set up around your templates and EHR.",
   },
   {
     id: "clinician",
     label: "I sign the notes",
-    dek: "Before a clinician prescribes, they see what changed: the chart, wearables and home devices, mood, diet, activity, and vaccines. The note cites its sources and writes back across 70+ EHRs.",
+    dek: "Chart, wearables, mood, diet, activity, vaccines — seen before you prescribe, cited in the note, written back to 70+ EHRs.",
   },
   {
     id: "system",
     label: "I evaluate for a group",
-    dek: "Ambient, voice, revenue cycle, and the patient app on one clinical record. Pilot with a small clinician group and compare evidence, labels, and writeback before you commit.",
+    dek: "Voice, ambient, revenue, and patient app on one record. Pilot small; compare evidence and writeback before committing.",
   },
 ] as const
 
