@@ -2674,3 +2674,39 @@ p {
     animation: none;
   }
 }
+
+/* ---------- Platform teaser cards (homepage) ---------- */
+
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.platform-card {
+  text-decoration: none;
+}
+
+.platform-card .card-link {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.platform-card:hover .card-link {
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .teaser-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .teaser-grid {
+    grid-template-columns: 1fr;
+  }
+}

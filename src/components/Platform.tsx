@@ -1,4 +1,11 @@
-import { AMBIENT_URL, chapters, flow } from "../content"
+import { chapters, flow } from "../content"
+
+const teasers: Record<string, string> = {
+  voice: "The practice line, answered — booked, routed, remembered.",
+  ambient: "The note, with linked evidence and a cited copilot.",
+  revenue: "Coding context carried from the signed note.",
+  care: "Mood, devices, medications — the year between visits.",
+}
 
 export function Platform() {
   return (
@@ -9,41 +16,26 @@ export function Platform() {
           <h2 id="platform-title">One company. Four rooms of the practice.</h2>
           <p>
             Front office, documentation, back office, and patient care share
-            one record. What the patient lives, what the voice agent books,
-            and what the clinician signs all meet in the chart.
+            one record. Meet each room on the platform page.
           </p>
         </header>
 
-        <div className="chapters">
+        <div className="teaser-grid">
           {chapters.map((chapter, index) => (
-            <article
-              id={chapter.id}
+            <a
+              className="feature-card platform-card"
               key={chapter.id}
-              className="chapter"
+              href={chapter.id === "ambient" ? "/ambient" : `/platform#${chapter.id === "care" ? "patients" : chapter.id}`}
               data-reveal
-              data-d={index % 3}
+              data-d={index + 1}
             >
-              <p className="chapter-n">{chapter.n}</p>
-              <div>
-                <p className="kicker">{chapter.kicker}</p>
-                <h3>{chapter.title}</h3>
-              </div>
-              <div>
-                <p>{chapter.body}</p>
-                <ul>
-                  {chapter.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                {chapter.id === "ambient" && (
-                  <p className="hero-actions">
-                    <a className="btn btn-small" href={AMBIENT_URL}>
-                      Open the ambient solution
-                    </a>
-                  </p>
-                )}
-              </div>
-            </article>
+              <p className="tool-where">
+                {chapter.n} · {chapter.kicker}
+              </p>
+              <h3>{chapter.title}</h3>
+              <p>{teasers[chapter.id]}</p>
+              <span className="card-link">Explore →</span>
+            </a>
           ))}
         </div>
 

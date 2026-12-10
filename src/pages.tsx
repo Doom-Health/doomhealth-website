@@ -9,12 +9,15 @@ import {
   ambientTools,
   compareRows,
   compareVendors,
+  chapters,
   corpusSources,
   type CompareLevel,
 } from "./content"
+import { Patient } from "./components/Patient"
 import type { DocPath } from "./routes"
 
 const titles: Record<DocPath, string> = {
+  "/platform": "Platform",
   "/ambient": "Ambient solution",
   "/compare": "Compare scribes",
   "/pricing": "Pricing",
@@ -27,11 +30,19 @@ const titles: Record<DocPath, string> = {
 export function DocPage({ path }: { path: DocPath }) {
   useEffect(() => {
     document.title = `${titles[path]} — ${COMPANY}`
-    window.scrollTo(0, 0)
+    const target = window.location.hash
+      ? document.getElementById(window.location.hash.slice(1))
+      : null
+    if (target) {
+      target.scrollIntoView()
+    } else {
+      window.scrollTo(0, 0)
+    }
   }, [path])
 
   return (
     <main id="top" className={`doc doc-${path.slice(1)}`}>
+      {path === "/platform" && <PlatformPage />}
       {path === "/ambient" && <AmbientPage />}
       {path === "/compare" && <ComparePage />}
       {path === "/pricing" && <Pricing />}
@@ -54,6 +65,67 @@ function levelMark(level: CompareLevel) {
     <span className={`lvl lvl-${level}`} aria-label={LEVEL_LABEL[level]} title={LEVEL_LABEL[level]}>
       {level === "core" ? "●" : level === "adjacent" ? "◐" : "○"}
     </span>
+  )
+}
+
+function PlatformPage() {
+  const deepChapters = chapters.filter((chapter) => chapter.id === "voice" || chapter.id === "revenue")
+
+  return (
+    <div className="wrap doc-wrap">
+      <div className="page-hero">
+        <p className="kicker">Platform</p>
+        <h1>Four rooms. One record.</h1>
+        <p className="lead">
+          Front office, documentation, back office, and patient care share the same
+          clinical record — so what the patient lives, what the voice agent books, and
+          what the clinician signs all meet in the chart.
+        </p>
+        <p className="hero-actions">
+          <a className="btn" href="/ambient">
+            Ambient in depth
+          </a>
+          <a className="btn btn-ghost" href="/#pilot">
+            Request a pilot
+          </a>
+        </p>
+      </div>
+
+      {deepChapters.map((chapter) => (
+        <section className="doc-block-wide" id={chapter.id} key={chapter.id} data-reveal>
+          <p className="kicker">
+            {chapter.n} · {chapter.kicker}
+          </p>
+          <h2>{chapter.title}</h2>
+          <p>{chapter.body}</p>
+          <ul>
+            {chapter.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <Patient />
+
+      <div className="cta-band" data-reveal>
+        <div>
+          <h2>Ambient scribe and copilot</h2>
+          <p>
+            The documented room, in depth: linked evidence, the clinical evidence
+            copilot, pinned drug labels, and verified decision support.
+          </p>
+        </div>
+        <p className="hero-actions">
+          <a className="btn" href="/ambient">
+            Explore Ambient
+          </a>
+          <a className="btn btn-ghost" href="/compare">
+            Compare scribes
+          </a>
+        </p>
+      </div>
+    </div>
   )
 }
 

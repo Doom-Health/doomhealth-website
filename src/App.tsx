@@ -1,11 +1,10 @@
-import { Ambient } from "./components/Ambient"
 import { DayTimeline } from "./components/DayTimeline"
+import { EvidenceStrip } from "./components/EvidenceStrip"
 import { Ehrs } from "./components/Ehrs"
 import { Footer } from "./components/Footer"
 import { Hero } from "./components/Hero"
 import { Nav } from "./components/Nav"
 import { Note } from "./components/Note"
-import { Patient } from "./components/Patient"
 import { Pilot } from "./components/Pilot"
 import { Platform } from "./components/Platform"
 import { SetupSteps } from "./components/SetupSteps"
@@ -37,8 +36,7 @@ export default function App() {
           <DayTimeline />
           <Platform />
           <Note />
-          <Ambient />
-          <Patient />
+          <EvidenceStrip />
           <Ehrs />
           <SetupSteps />
           <TrustBand />

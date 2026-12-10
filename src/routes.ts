@@ -1,4 +1,5 @@
 export const docPaths = [
+  "/platform",
   "/ambient",
   "/compare",
   "/pricing",

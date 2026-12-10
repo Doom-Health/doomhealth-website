@@ -2,10 +2,10 @@ import { useEffect, useState } from "react"
 import { AMBIENT_URL } from "../content"
 
 const platformMenu = [
-  { href: "/#voice", label: "Voice agents", desc: "Front office, answered around the clock" },
-  { href: "/#ambient", label: "Ambient scribe", desc: "The note, with linked evidence" },
-  { href: "/#revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
-  { href: "/#care", label: "Patient app", desc: "The record between visits" },
+  { href: "/platform#voice", label: "Voice agents", desc: "Front office, answered around the clock" },
+  { href: "/platform#revenue", label: "Revenue cycle", desc: "Coding context from the signed note" },
+  { href: "/platform#patients", label: "Patient app", desc: "The record between visits" },
+  { href: "/platform", label: "The platform", desc: "Four rooms, one record" },
 ]
 
 export function Nav({ currentPath = "/" }: { currentPath?: string }) {
@@ -50,7 +50,7 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
           aria-label="Primary"
         >
           <div className="nav-drop">
-            <a href="/#platform" onClick={close}>
+            <a href="/platform" onClick={close} aria-current={isCurrent("/platform")}>
               Platform <span aria-hidden="true">▾</span>
             </a>
             <div className="nav-drop-panel">
@@ -81,7 +81,7 @@ export function Nav({ currentPath = "/" }: { currentPath?: string }) {
               </a>
             </div>
           </div>
-          <a href="/#patients" onClick={close}>
+          <a href="/platform#patients" onClick={close}>
             Patients
           </a>
           <a href="/#ehrs" onClick={close}>

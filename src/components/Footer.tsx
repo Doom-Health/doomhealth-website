@@ -8,9 +8,8 @@ const columns = [
     links: [
       { href: "/ambient", label: "Ambient in depth" },
       { href: "/compare", label: "Compare scribes" },
-      { href: "/#platform", label: "Platform" },
-      { href: "/#ambient", label: "Ambient solution" },
-      { href: "/#patients", label: "Patient app" },
+      { href: "/platform", label: "Platform" },
+      { href: "/platform#patients", label: "Patient app" },
       { href: "/pricing", label: "Pricing" },
     ],
   },
