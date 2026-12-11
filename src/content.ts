@@ -288,8 +288,8 @@ export const compareRows: {
     ambient: "core",
     abridge: "adjacent",
     suki: "adjacent",
-    heidi: "adjacent",
-    commure: "adjacent",
+    heidi: "none",
+    commure: "none",
     openevidence: "none",
   },
   {
@@ -324,8 +324,8 @@ export const compareRows: {
     ambient: "core",
     abridge: "none",
     suki: "none",
-    heidi: "adjacent",
-    commure: "adjacent",
+    heidi: "none",
+    commure: "none",
     openevidence: "adjacent",
   },
   {
