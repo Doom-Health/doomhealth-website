@@ -54,6 +54,7 @@ export const chapters = [
     title: "Ambient scribe and copilot",
     body: "The note, written from the visit and the year — ready to verify and sign.",
     points: [
+      "Saves clinicians 2–3 hours a day of documentation time",
       "Chart context plus the patient’s own record",
       "Linked evidence on every line that uses the record",
       "Unlimited custom templates",

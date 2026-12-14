@@ -255,7 +255,9 @@ function AmbientPage() {
           <h1>Ambient, with the evidence attached.</h1>
           <p className="lead">
             A scribe that drafts the note — plus an evidence engine behind the clinician.
-            Linked lines, cited answers, verified guidance.
+            Linked lines, cited answers, verified guidance. Ambient saves clinicians 2–3 hours
+            a day otherwise spent on documentation: less administrative burden, and less of the
+            record held in memory between visits.
           </p>
           <p className="hero-actions">
             <a className="btn" href={AMBIENT_URL}>
@@ -308,6 +310,39 @@ function AmbientPage() {
           </div>
         </div>
       </div>
+
+      <section className="doc-block-wide" data-reveal>
+        <h2>Less burden. More clinician.</h2>
+        <div className="phase-rail">
+          <div className="phase">
+            <p className="phase-when">Time back</p>
+            <h3>2–3 hours a day, returned</h3>
+            <p>
+              Ambient drafts every note from the visit itself, so documentation stops trailing
+              into the evening. Clinicians save 2–3 hours a day that used to go to notes — time
+              back for patients, and for the work only a clinician can do.
+            </p>
+          </div>
+          <div className="phase">
+            <p className="phase-when">Less admin</p>
+            <h3>Documentation handles itself</h3>
+            <p>
+              Your template, macros, dot phrases, and formatting rules are set up once. Every
+              draft follows them, section by section, and writes back to your EHR — no retyping,
+              no blank page, no administrative drag between visits.
+            </p>
+          </div>
+          <div className="phase">
+            <p className="phase-when">Less in your head</p>
+            <h3>The record, carried for you</h3>
+            <p>
+              The chart and the patient’s year are assembled before the visit, and every line
+              links to its source. Clinicians stop holding the record in memory — the evidence
+              is on the page, cited, when the decision comes.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="doc-block-wide" data-reveal>
         <h2>Before, during, after</h2>
